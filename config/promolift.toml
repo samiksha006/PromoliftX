@@ -23,3 +23,31 @@ fuel_sub_commodity_contains = ["GASOLINE"]
 [staging]
 causal_top_products = 3000   # causal_data is aggregated to product-week for the top-N products by non-fuel sales
 causal_block_mb = 48
+
+[customer]
+seed = 42
+k_candidates = [2, 3, 4, 5, 6, 7, 8]
+select_k_range = [3, 6]          # business-relevant number of segments
+min_segment_share = 0.03         # reject solutions with a tiny cluster
+stability_bootstrap = 20
+stability_min_ari = 0.60
+corr_prune_threshold = 0.90      # drop a feature correlated above this with an earlier one
+inactivity_weeks = 8             # OPERATIONAL inactivity: no purchase in the next N weeks (not observed churn)
+active_recency_weeks = 4         # label thresholds (documented rules, not learned)
+lapsing_recency_weeks = 12
+clv_horizon_weeks = 52
+clv_run_rate_weeks = 26
+clv_discount_rate_annual = 0.10  # ASSUMPTION
+cohort_block_weeks = 13
+
+[promotions]
+seed = 42
+bootstrap = 400
+min_group = 30                   # minimum households per treated / control group to report an estimate
+min_pre_baskets = 1              # eligibility: household had >= this many baskets in the pre-window
+top_products_panel = 300         # products (by non-fuel sales, with promo calendar data) in the product-week panel
+panel_first_week = 2             # exclude partial weeks 1 and 102
+panel_last_week = 101
+min_weeks_with_sales = 30        # per-product elasticity requires this many weeks with sales
+min_price_cv = 0.05              # ... and at least this coefficient of variation in price
+promo_threshold = 0.5            # display/mailer share >= this = "promoted week"; <= 1 - this = "base week" (descriptive comparison)
