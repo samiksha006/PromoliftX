@@ -1,0 +1,73 @@
+{
+  "started_utc": "2026-11-27T02:27:13.817662+00:00",
+  "steps": {
+    "R1": {
+      "promoliftx_files_hashed": 555,
+      "promolift_files_hashed": 45,
+      "promoliftx_external_not_copied": 498
+    },
+    "R2": {
+      "files_copied": 57,
+      "hash_mismatches": []
+    },
+    "R3": {
+      "replaced": [
+        "README.md",
+        "docs/module05_completion_report.md",
+        "docs/module05_data_model_design.md",
+        "docs/module05_schema_dictionary.md",
+        "reports/data_model/module05/module05_report.md",
+        "sql/analytical/module05_examples.sql"
+      ],
+      "added_count": 26,
+      "added": [
+        "docs/archive/module05_pre_addendum/README.md",
+        "docs/archive/module05_pre_addendum/SHA256SUMS.txt",
+        "docs/archive/module05_pre_addendum/docs_module05_completion_report.md",
+        "docs/archive/module05_pre_addendum/docs_module05_data_model_design.md",
+        "docs/archive/module05_pre_addendum/docs_module05_schema_dictionary.md",
+        "docs/archive/module05_pre_addendum/reports_data_model_module05_module05_report.md",
+        "docs/archive/module05_pre_addendum/sql_analytical_module05_examples.sql",
+        "docs/module05_addendum_changelog.md",
+        "docs/module05_addendum_completion_report.md",
+        "docs/module05_household_identity_policy.md",
+        "docs/module05_methodology.md",
+        "docs/module05_numeric_representation.md",
+        "docs/module05_validation_report.md",
+        "docs/project_roadmap_modules_06_14.md",
+        "docs/research_bibliography.md",
+        "reports/data_model/module05/module05_metadata_normalized.json",
+        "reports/roadmap/data_risk_followup.json",
+        "reports/roadmap/data_risk_profile.json",
+        "reports/validation/module05_value_fidelity_report.json",
+        "reports/validation/module05_value_fidelity_report.md",
+        "scripts/profile_data_risks.py",
+        "src/data/module05/addendum.py",
+        "src/data/module05/fidelity_validator.py",
+        "tests/test_household_identity_policy.py",
+        "tests/test_module05_addendum.py",
+        "tests/test_module05_fidelity_validator.py"
+      ],
+      "identical_shared_skipped": [
+        "docs/data_pipeline_design.md",
+        "docs/dataset_acquisition_plan.md",
+        "docs/dataset_semantics_and_join_decisions.md",
+        "docs/dataset_verification_report.md",
+        "docs/module04_basket_consistency_design.md",
+        "docs/module04_representative_evidence_implementation.md",
+        "docs/module04_representative_row_evidence_design.md",
+        "docs/module04_scan_redesign.md",
+        "docs/module04_scanner_candidate_only_enhancement.md",
+        "docs/module04_scanner_implementation.md",
+        "docs/module04_transaction_scan_design.md",
+        "docs/module05_implementation_report.md",
+        "docs/module05_validation_strategy.md"
+      ],
+      "problems": []
+    },
+    "originals_read_only_check": {
+      "file_size_and_mtime_unchanged": true
+    }
+  },
+  "finished_utc": "2026-11-27T02:27:30.298834+00:00"
+}

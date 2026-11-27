@@ -1,0 +1,1075 @@
+{
+  "validation_timestamp_utc": "2026-11-22T17:09:21.229365+00:00",
+  "project_root": "D:\\promoliftX",
+  "dataset_root": "D:\\promoliftX\\data\\raw",
+  "chunk_size_rows": 250000,
+  "profiled_dtype_source": "notebooks/01_data_understanding.ipynb: Pandas sample_inferred_dtypes (first 1,000 rows, or all rows when fewer)",
+  "expected_files": [
+    "campaign_desc.csv",
+    "campaign_table.csv",
+    "causal_data.csv",
+    "coupon.csv",
+    "coupon_redempt.csv",
+    "hh_demographic.csv",
+    "product.csv",
+    "transaction_data.csv"
+  ],
+  "files": [
+    {
+      "file_name": "campaign_desc.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/campaign_desc.csv",
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "DESCRIPTION",
+          "CAMPAIGN",
+          "START_DAY",
+          "END_DAY"
+        ],
+        "actual_columns": [
+          "DESCRIPTION",
+          "CAMPAIGN",
+          "START_DAY",
+          "END_DAY"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      },
+      "columns": {
+        "DESCRIPTION": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 30,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "CAMPAIGN": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 30,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "START_DAY": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 30,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "END_DAY": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 30,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        }
+      },
+      "data_rows_processed": 30,
+      "chunks_processed": 1,
+      "readability_status": "passed",
+      "readability_error": null,
+      "file_validation_status": "passed",
+      "issues": []
+    },
+    {
+      "file_name": "campaign_table.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/campaign_table.csv",
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "DESCRIPTION",
+          "household_key",
+          "CAMPAIGN"
+        ],
+        "actual_columns": [
+          "DESCRIPTION",
+          "household_key",
+          "CAMPAIGN"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      },
+      "columns": {
+        "DESCRIPTION": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 7208,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "household_key": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 7208,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "CAMPAIGN": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 7208,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        }
+      },
+      "data_rows_processed": 7208,
+      "chunks_processed": 1,
+      "readability_status": "passed",
+      "readability_error": null,
+      "file_validation_status": "passed",
+      "issues": []
+    },
+    {
+      "file_name": "causal_data.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/causal_data.csv",
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "PRODUCT_ID",
+          "STORE_ID",
+          "WEEK_NO",
+          "display",
+          "mailer"
+        ],
+        "actual_columns": [
+          "PRODUCT_ID",
+          "STORE_ID",
+          "WEEK_NO",
+          "display",
+          "mailer"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      },
+      "columns": {
+        "PRODUCT_ID": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 148
+          },
+          "row_count": 36786524,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "STORE_ID": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 148
+          },
+          "row_count": 36786524,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "WEEK_NO": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 148
+          },
+          "row_count": 36786524,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "display": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 148
+          },
+          "row_count": 36786524,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "mailer": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 148
+          },
+          "row_count": 36786524,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        }
+      },
+      "data_rows_processed": 36786524,
+      "chunks_processed": 148,
+      "readability_status": "passed",
+      "readability_error": null,
+      "file_validation_status": "passed",
+      "issues": []
+    },
+    {
+      "file_name": "coupon.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/coupon.csv",
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "COUPON_UPC",
+          "PRODUCT_ID",
+          "CAMPAIGN"
+        ],
+        "actual_columns": [
+          "COUPON_UPC",
+          "PRODUCT_ID",
+          "CAMPAIGN"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      },
+      "columns": {
+        "COUPON_UPC": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 124548,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "PRODUCT_ID": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 124548,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "CAMPAIGN": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 124548,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        }
+      },
+      "data_rows_processed": 124548,
+      "chunks_processed": 1,
+      "readability_status": "passed",
+      "readability_error": null,
+      "file_validation_status": "passed",
+      "issues": []
+    },
+    {
+      "file_name": "coupon_redempt.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/coupon_redempt.csv",
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "household_key",
+          "DAY",
+          "COUPON_UPC",
+          "CAMPAIGN"
+        ],
+        "actual_columns": [
+          "household_key",
+          "DAY",
+          "COUPON_UPC",
+          "CAMPAIGN"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      },
+      "columns": {
+        "household_key": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 2318,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "DAY": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 2318,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "COUPON_UPC": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 2318,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "CAMPAIGN": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 2318,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        }
+      },
+      "data_rows_processed": 2318,
+      "chunks_processed": 1,
+      "readability_status": "passed",
+      "readability_error": null,
+      "file_validation_status": "passed",
+      "issues": []
+    },
+    {
+      "file_name": "hh_demographic.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/hh_demographic.csv",
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "classification_1",
+          "classification_2",
+          "classification_3",
+          "HOMEOWNER_DESC",
+          "classification_5",
+          "classification_4",
+          "KID_CATEGORY_DESC",
+          "household_key"
+        ],
+        "actual_columns": [
+          "classification_1",
+          "classification_2",
+          "classification_3",
+          "HOMEOWNER_DESC",
+          "classification_5",
+          "classification_4",
+          "KID_CATEGORY_DESC",
+          "household_key"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      },
+      "columns": {
+        "classification_1": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 801,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "classification_2": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 801,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "classification_3": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 801,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "HOMEOWNER_DESC": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 801,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "classification_5": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 801,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "classification_4": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 801,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "KID_CATEGORY_DESC": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 801,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "household_key": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 801,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        }
+      },
+      "data_rows_processed": 801,
+      "chunks_processed": 1,
+      "readability_status": "passed",
+      "readability_error": null,
+      "file_validation_status": "passed",
+      "issues": []
+    },
+    {
+      "file_name": "product.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/product.csv",
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "PRODUCT_ID",
+          "MANUFACTURER",
+          "DEPARTMENT",
+          "BRAND",
+          "COMMODITY_DESC",
+          "SUB_COMMODITY_DESC",
+          "CURR_SIZE_OF_PRODUCT"
+        ],
+        "actual_columns": [
+          "PRODUCT_ID",
+          "MANUFACTURER",
+          "DEPARTMENT",
+          "BRAND",
+          "COMMODITY_DESC",
+          "SUB_COMMODITY_DESC",
+          "CURR_SIZE_OF_PRODUCT"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      },
+      "columns": {
+        "PRODUCT_ID": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 92353,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "MANUFACTURER": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 1
+          },
+          "row_count": 92353,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "DEPARTMENT": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 92353,
+          "missing_value_count": 15,
+          "missing_value_percentage": 0.016242,
+          "blank_value_count": 15,
+          "blank_value_percentage": 0.016242,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "BRAND": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 92353,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "COMMODITY_DESC": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 92353,
+          "missing_value_count": 15,
+          "missing_value_percentage": 0.016242,
+          "blank_value_count": 15,
+          "blank_value_percentage": 0.016242,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "SUB_COMMODITY_DESC": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 92353,
+          "missing_value_count": 15,
+          "missing_value_percentage": 0.016242,
+          "blank_value_count": 15,
+          "blank_value_percentage": 0.016242,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        },
+        "CURR_SIZE_OF_PRODUCT": {
+          "expected_or_previously_observed_dtype": "object",
+          "actual_observed_dtype": "object",
+          "observed_dtype_counts_by_chunk": {
+            "object": 1
+          },
+          "row_count": 92353,
+          "missing_value_count": 30607,
+          "missing_value_percentage": 33.141316,
+          "blank_value_count": 30607,
+          "blank_value_percentage": 33.141316,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "not_applicable_for_documented_type"
+        }
+      },
+      "data_rows_processed": 92353,
+      "chunks_processed": 1,
+      "readability_status": "passed",
+      "readability_error": null,
+      "file_validation_status": "passed",
+      "issues": [
+        {
+          "severity": "informational_observation",
+          "message": "DEPARTMENT: 15 missing value(s), including 15 blank value(s)."
+        },
+        {
+          "severity": "informational_observation",
+          "message": "COMMODITY_DESC: 15 missing value(s), including 15 blank value(s)."
+        },
+        {
+          "severity": "informational_observation",
+          "message": "SUB_COMMODITY_DESC: 15 missing value(s), including 15 blank value(s)."
+        },
+        {
+          "severity": "informational_observation",
+          "message": "CURR_SIZE_OF_PRODUCT: 30607 missing value(s), including 30607 blank value(s)."
+        }
+      ]
+    },
+    {
+      "file_name": "transaction_data.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/transaction_data.csv",
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "household_key",
+          "BASKET_ID",
+          "DAY",
+          "PRODUCT_ID",
+          "QUANTITY",
+          "SALES_VALUE",
+          "STORE_ID",
+          "RETAIL_DISC",
+          "TRANS_TIME",
+          "WEEK_NO",
+          "COUPON_DISC",
+          "COUPON_MATCH_DISC"
+        ],
+        "actual_columns": [
+          "household_key",
+          "BASKET_ID",
+          "DAY",
+          "PRODUCT_ID",
+          "QUANTITY",
+          "SALES_VALUE",
+          "STORE_ID",
+          "RETAIL_DISC",
+          "TRANS_TIME",
+          "WEEK_NO",
+          "COUPON_DISC",
+          "COUPON_MATCH_DISC"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      },
+      "columns": {
+        "household_key": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 11
+          },
+          "row_count": 2595732,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "BASKET_ID": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 11
+          },
+          "row_count": 2595732,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "DAY": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 11
+          },
+          "row_count": 2595732,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "PRODUCT_ID": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 11
+          },
+          "row_count": 2595732,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "QUANTITY": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 11
+          },
+          "row_count": 2595732,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "SALES_VALUE": {
+          "expected_or_previously_observed_dtype": "float64",
+          "actual_observed_dtype": "float64",
+          "observed_dtype_counts_by_chunk": {
+            "float64": 11
+          },
+          "row_count": 2595732,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "STORE_ID": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 11
+          },
+          "row_count": 2595732,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "RETAIL_DISC": {
+          "expected_or_previously_observed_dtype": "float64",
+          "actual_observed_dtype": "float64",
+          "observed_dtype_counts_by_chunk": {
+            "float64": 11
+          },
+          "row_count": 2595732,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "TRANS_TIME": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 11
+          },
+          "row_count": 2595732,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "WEEK_NO": {
+          "expected_or_previously_observed_dtype": "int64",
+          "actual_observed_dtype": "int64",
+          "observed_dtype_counts_by_chunk": {
+            "int64": 11
+          },
+          "row_count": 2595732,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "COUPON_DISC": {
+          "expected_or_previously_observed_dtype": "float64",
+          "actual_observed_dtype": "float64",
+          "observed_dtype_counts_by_chunk": {
+            "float64": 11
+          },
+          "row_count": 2595732,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        },
+        "COUPON_MATCH_DISC": {
+          "expected_or_previously_observed_dtype": "float64",
+          "actual_observed_dtype": "float64",
+          "observed_dtype_counts_by_chunk": {
+            "float64": 11
+          },
+          "row_count": 2595732,
+          "missing_value_count": 0,
+          "missing_value_percentage": 0.0,
+          "blank_value_count": 0,
+          "blank_value_percentage": 0.0,
+          "explicit_missing_token_count": 0,
+          "invalid_value_count": 0,
+          "invalid_value_percentage": 0.0,
+          "invalid_check": "numeric_parseability"
+        }
+      },
+      "data_rows_processed": 2595732,
+      "chunks_processed": 11,
+      "readability_status": "passed",
+      "readability_error": null,
+      "file_validation_status": "passed",
+      "issues": []
+    }
+  ],
+  "confirmed_failures": [],
+  "warnings": [],
+  "informational_observations": [
+    {
+      "file_name": "product.csv",
+      "severity": "informational_observation",
+      "message": "DEPARTMENT: 15 missing value(s), including 15 blank value(s)."
+    },
+    {
+      "file_name": "product.csv",
+      "severity": "informational_observation",
+      "message": "COMMODITY_DESC: 15 missing value(s), including 15 blank value(s)."
+    },
+    {
+      "file_name": "product.csv",
+      "severity": "informational_observation",
+      "message": "SUB_COMMODITY_DESC: 15 missing value(s), including 15 blank value(s)."
+    },
+    {
+      "file_name": "product.csv",
+      "severity": "informational_observation",
+      "message": "CURR_SIZE_OF_PRODUCT: 30607 missing value(s), including 30607 blank value(s)."
+    }
+  ],
+  "discovery_error": null,
+  "overall_validation_status": "passed",
+  "execution_time_seconds": 130.551
+}

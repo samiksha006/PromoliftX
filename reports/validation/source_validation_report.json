@@ -1,0 +1,317 @@
+{
+  "validation_timestamp_utc": "2026-11-22T12:49:23.011991+00:00",
+  "dataset_root": "D:\\promoliftX\\data\\raw",
+  "project_root": "D:\\promoliftX",
+  "expected_files": [
+    "campaign_desc.csv",
+    "campaign_table.csv",
+    "causal_data.csv",
+    "coupon.csv",
+    "coupon_redempt.csv",
+    "hh_demographic.csv",
+    "product.csv",
+    "transaction_data.csv"
+  ],
+  "expected_file_statuses": {
+    "campaign_desc.csv": "validated",
+    "campaign_table.csv": "validated",
+    "causal_data.csv": "validated",
+    "coupon.csv": "validated",
+    "coupon_redempt.csv": "validated",
+    "hh_demographic.csv": "validated",
+    "product.csv": "validated",
+    "transaction_data.csv": "validated"
+  },
+  "file_metadata": [
+    {
+      "file_name": "campaign_desc.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/campaign_desc.csv",
+      "file_size_bytes": 540,
+      "last_modified_utc": "2026-11-22T07:05:20.069247+00:00",
+      "sha256": "632535c6bcdd97b5681e84c2c0652ddc4eaca8a0f899a3bb37dae8dbdc089684",
+      "sha256_after_validation": "632535c6bcdd97b5681e84c2c0652ddc4eaca8a0f899a3bb37dae8dbdc089684",
+      "integrity_status": "passed",
+      "header": [
+        "DESCRIPTION",
+        "CAMPAIGN",
+        "START_DAY",
+        "END_DAY"
+      ],
+      "number_of_columns": 4,
+      "readability_status": "passed",
+      "readability_error": null,
+      "is_empty": false,
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "DESCRIPTION",
+          "CAMPAIGN",
+          "START_DAY",
+          "END_DAY"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      }
+    },
+    {
+      "file_name": "campaign_table.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/campaign_table.csv",
+      "file_size_bytes": 95874,
+      "last_modified_utc": "2026-11-22T07:05:20.095210+00:00",
+      "sha256": "a716f88953c9ddf8847e191d862e8d022afd19cf7419f52cbe6dde950a121f21",
+      "sha256_after_validation": "a716f88953c9ddf8847e191d862e8d022afd19cf7419f52cbe6dde950a121f21",
+      "integrity_status": "passed",
+      "header": [
+        "DESCRIPTION",
+        "household_key",
+        "CAMPAIGN"
+      ],
+      "number_of_columns": 3,
+      "readability_status": "passed",
+      "readability_error": null,
+      "is_empty": false,
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "DESCRIPTION",
+          "household_key",
+          "CAMPAIGN"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      }
+    },
+    {
+      "file_name": "causal_data.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/causal_data.csv",
+      "file_size_bytes": 695858427,
+      "last_modified_utc": "2026-11-22T07:05:32.876149+00:00",
+      "sha256": "60ed7021fefc209c0caf36fcf95d1e93693775acfdac01fc9ee38273da88937a",
+      "sha256_after_validation": "60ed7021fefc209c0caf36fcf95d1e93693775acfdac01fc9ee38273da88937a",
+      "integrity_status": "passed",
+      "header": [
+        "PRODUCT_ID",
+        "STORE_ID",
+        "WEEK_NO",
+        "display",
+        "mailer"
+      ],
+      "number_of_columns": 5,
+      "readability_status": "passed",
+      "readability_error": null,
+      "is_empty": false,
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "PRODUCT_ID",
+          "STORE_ID",
+          "WEEK_NO",
+          "display",
+          "mailer"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      }
+    },
+    {
+      "file_name": "coupon.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/coupon.csv",
+      "file_size_bytes": 2822804,
+      "last_modified_utc": "2026-11-22T07:05:32.969422+00:00",
+      "sha256": "718f4d466df8a54bbff45f340e0b601049721b0715503394a601bac3093c727d",
+      "sha256_after_validation": "718f4d466df8a54bbff45f340e0b601049721b0715503394a601bac3093c727d",
+      "integrity_status": "passed",
+      "header": [
+        "COUPON_UPC",
+        "PRODUCT_ID",
+        "CAMPAIGN"
+      ],
+      "number_of_columns": 3,
+      "readability_status": "passed",
+      "readability_error": null,
+      "is_empty": false,
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "COUPON_UPC",
+          "PRODUCT_ID",
+          "CAMPAIGN"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      }
+    },
+    {
+      "file_name": "coupon_redempt.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/coupon_redempt.csv",
+      "file_size_bytes": 54108,
+      "last_modified_utc": "2026-11-22T07:05:33.047740+00:00",
+      "sha256": "70a98f3bfb28be0dd850f19c8d806d2a23e44014546651367b21538db6fba1f8",
+      "sha256_after_validation": "70a98f3bfb28be0dd850f19c8d806d2a23e44014546651367b21538db6fba1f8",
+      "integrity_status": "passed",
+      "header": [
+        "household_key",
+        "DAY",
+        "COUPON_UPC",
+        "CAMPAIGN"
+      ],
+      "number_of_columns": 4,
+      "readability_status": "passed",
+      "readability_error": null,
+      "is_empty": false,
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "household_key",
+          "DAY",
+          "COUPON_UPC",
+          "CAMPAIGN"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      }
+    },
+    {
+      "file_name": "hh_demographic.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/hh_demographic.csv",
+      "file_size_bytes": 43233,
+      "last_modified_utc": "2026-11-22T07:05:33.078816+00:00",
+      "sha256": "3764c70d5e38b5da1206ab6d60788236d2b2e31ae3168f6382ed5880a0101123",
+      "sha256_after_validation": "3764c70d5e38b5da1206ab6d60788236d2b2e31ae3168f6382ed5880a0101123",
+      "integrity_status": "passed",
+      "header": [
+        "classification_1",
+        "classification_2",
+        "classification_3",
+        "HOMEOWNER_DESC",
+        "classification_5",
+        "classification_4",
+        "KID_CATEGORY_DESC",
+        "household_key"
+      ],
+      "number_of_columns": 8,
+      "readability_status": "passed",
+      "readability_error": null,
+      "is_empty": false,
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "classification_1",
+          "classification_2",
+          "classification_3",
+          "HOMEOWNER_DESC",
+          "classification_5",
+          "classification_4",
+          "KID_CATEGORY_DESC",
+          "household_key"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      }
+    },
+    {
+      "file_name": "product.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/product.csv",
+      "file_size_bytes": 6429896,
+      "last_modified_utc": "2026-11-22T07:05:33.318186+00:00",
+      "sha256": "7ecbcec41e0f1e5a51b43a359965cc50dc5586a2b900a378b64032750fedc949",
+      "sha256_after_validation": "7ecbcec41e0f1e5a51b43a359965cc50dc5586a2b900a378b64032750fedc949",
+      "integrity_status": "passed",
+      "header": [
+        "PRODUCT_ID",
+        "MANUFACTURER",
+        "DEPARTMENT",
+        "BRAND",
+        "COMMODITY_DESC",
+        "SUB_COMMODITY_DESC",
+        "CURR_SIZE_OF_PRODUCT"
+      ],
+      "number_of_columns": 7,
+      "readability_status": "passed",
+      "readability_error": null,
+      "is_empty": false,
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "PRODUCT_ID",
+          "MANUFACTURER",
+          "DEPARTMENT",
+          "BRAND",
+          "COMMODITY_DESC",
+          "SUB_COMMODITY_DESC",
+          "CURR_SIZE_OF_PRODUCT"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      }
+    },
+    {
+      "file_name": "transaction_data.csv",
+      "relative_path": "dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey/dunnhumby_The-Complete-Journey CSV/transaction_data.csv",
+      "file_size_bytes": 141742346,
+      "last_modified_utc": "2026-11-22T07:05:35.900194+00:00",
+      "sha256": "3a685c0729cef664d634486189f774518b84f53cde7cbf701a5963238692b476",
+      "sha256_after_validation": "3a685c0729cef664d634486189f774518b84f53cde7cbf701a5963238692b476",
+      "integrity_status": "passed",
+      "header": [
+        "household_key",
+        "BASKET_ID",
+        "DAY",
+        "PRODUCT_ID",
+        "QUANTITY",
+        "SALES_VALUE",
+        "STORE_ID",
+        "RETAIL_DISC",
+        "TRANS_TIME",
+        "WEEK_NO",
+        "COUPON_DISC",
+        "COUPON_MATCH_DISC"
+      ],
+      "number_of_columns": 12,
+      "readability_status": "passed",
+      "readability_error": null,
+      "is_empty": false,
+      "schema_validation": {
+        "status": "passed",
+        "expected_columns": [
+          "household_key",
+          "BASKET_ID",
+          "DAY",
+          "PRODUCT_ID",
+          "QUANTITY",
+          "SALES_VALUE",
+          "STORE_ID",
+          "RETAIL_DISC",
+          "TRANS_TIME",
+          "WEEK_NO",
+          "COUPON_DISC",
+          "COUPON_MATCH_DISC"
+        ],
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": [],
+        "column_order_matches": true
+      }
+    }
+  ],
+  "missing_files": [],
+  "ambiguous_files": {},
+  "unexpected_files": [],
+  "discovery_error": null,
+  "overall_status": "passed",
+  "row_counting_performed": false
+}

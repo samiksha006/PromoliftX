@@ -1,0 +1,45 @@
+{
+  "week_formula": "WEEK_NO == floor((DAY+1)/7)+1",
+  "rows_violating_formula": 0,
+  "week1_days": [
+    1,
+    5
+  ],
+  "week102_days": [
+    706,
+    711
+  ],
+  "qty_gt_10000": {
+    "rows": 13045,
+    "distinct_products": 22,
+    "by_department": [
+      [
+        "KIOSK-GAS",
+        11084
+      ],
+      [
+        "MISC SALES TRAN",
+        1961
+      ]
+    ],
+    "by_commodity": [
+      [
+        "COUPON/MISC ITEMS",
+        13039
+      ],
+      [
+        "FUEL",
+        6
+      ]
+    ],
+    "top_sub_commodities": [
+      [
+        "GASOLINE-REG UNLEADED",
+        13045
+      ]
+    ],
+    "sales_sum": 446506.49,
+    "total_sales_all_rows": 8057463.08
+  },
+  "note": "Descriptive. Quantity units for these lines are not documented in the dataset guide; do not assume units."
+}

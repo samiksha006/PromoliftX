@@ -1,0 +1,136 @@
+{
+  "passed": 26,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "exactly one Module 05 production run present",
+      "result": "PASS",
+      "detail": "1 found"
+    },
+    {
+      "check": "fact_transactions: file exists",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "fact_transactions: size matches metadata",
+      "result": "PASS",
+      "detail": "23163892"
+    },
+    {
+      "check": "fact_transactions: SHA-256 matches metadata",
+      "result": "PASS",
+      "detail": "6f47b4785750d4c4\u2026"
+    },
+    {
+      "check": "fact_transactions: Parquet row count matches metadata",
+      "result": "PASS",
+      "detail": "2,595,732"
+    },
+    {
+      "check": "dim_product: file exists",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "dim_product: size matches metadata",
+      "result": "PASS",
+      "detail": "1055646"
+    },
+    {
+      "check": "dim_product: SHA-256 matches metadata",
+      "result": "PASS",
+      "detail": "f1adb43231d0814e\u2026"
+    },
+    {
+      "check": "dim_product: Parquet row count matches metadata",
+      "result": "PASS",
+      "detail": "92,353"
+    },
+    {
+      "check": "dim_household: file exists",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "dim_household: size matches metadata",
+      "result": "PASS",
+      "detail": "7811"
+    },
+    {
+      "check": "dim_household: SHA-256 matches metadata",
+      "result": "PASS",
+      "detail": "e3fcbd1de27e52f0\u2026"
+    },
+    {
+      "check": "dim_household: Parquet row count matches metadata",
+      "result": "PASS",
+      "detail": "802"
+    },
+    {
+      "check": "original-manifest hash: data/staged/product.parquet",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "original-manifest hash: data/staged/transaction_data.parquet",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "original-manifest hash: data/processed/module05/20261125T055810Z-5e3b5922/dim_household.parquet",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "original-manifest hash: data/processed/module05/20261125T055810Z-5e3b5922/dim_product.parquet",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "original-manifest hash: data/processed/module05/20261125T055810Z-5e3b5922/fact_transactions.parquet",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "original-manifest hash: data/processed/module05/20261125T055810Z-5e3b5922/module05_metadata.json",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "staged transactions rows == fact rows",
+      "result": "PASS",
+      "detail": "2,595,732"
+    },
+    {
+      "check": "staged product rows == dim_product rows",
+      "result": "PASS",
+      "detail": "92,353"
+    },
+    {
+      "check": "raw data not inside project (external by design)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "bulk Module 04 evidence not inside project (external by design)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "raw input hash: transaction_data.csv",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "raw input hash: product.csv",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "raw input hash: hh_demographic.csv",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

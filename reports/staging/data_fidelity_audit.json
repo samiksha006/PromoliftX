@@ -1,0 +1,1363 @@
+﻿{
+    "audit_timestamp_utc":  "2026-11-22T18:54:16.728587+00:00",
+    "audit_status":  "passed",
+    "comparison_method":  {
+                              "source_reader":  "Python csv.reader with UTF-8-sig and strict parsing; raw fields retained as strings",
+                              "parquet_reader":  "PyArrow ParquetFile.iter_batches, 65,536-row batches, row order retained",
+                              "alignment":  "Sequential row-by-row positional comparison; no sorting, filtering, or aggregation",
+                              "comparison_rules":  {
+                                                       "string_and_identifier_fields":  "Exact string equality",
+                                                       "TRANS_TIME":  "Exact string equality; leading zeroes are preserved and required",
+                                                       "integer_fields":  "Base-10 integer equality",
+                                                       "floating_fields":  "IEEE-754 float equality",
+                                                       "missing_values":  "Empty and whitespace-only source fields counted separately; Parquet nulls and empty strings counted separately"
+                                                   }
+                          },
+    "files":  [
+                  {
+                      "file_name":  "transaction_data.csv",
+                      "source_path":  "D:\\promoliftX\\data\\raw\\dunnhumby_The-Complete-Journey\\dunnhumby_The-Complete-Journey\\dunnhumby_The-Complete-Journey CSV\\transaction_data.csv",
+                      "staged_path":  "D:\\promoliftX\\data\\staged\\transaction_data.parquet",
+                      "source_size_bytes":  141742346,
+                      "staged_size_bytes":  18207043,
+                      "source_sha256_before":  "3a685c0729cef664d634486189f774518b84f53cde7cbf701a5963238692b476",
+                      "source_sha256_after":  "3a685c0729cef664d634486189f774518b84f53cde7cbf701a5963238692b476",
+                      "staged_sha256_before":  "317df2359f5b25f4907a065d8a5436f8374470799b5b596ccf9bd0e77e4d0c9a",
+                      "staged_sha256_after":  "317df2359f5b25f4907a065d8a5436f8374470799b5b596ccf9bd0e77e4d0c9a",
+                      "source_column_names":  [
+                                                  "household_key",
+                                                  "BASKET_ID",
+                                                  "DAY",
+                                                  "PRODUCT_ID",
+                                                  "QUANTITY",
+                                                  "SALES_VALUE",
+                                                  "STORE_ID",
+                                                  "RETAIL_DISC",
+                                                  "TRANS_TIME",
+                                                  "WEEK_NO",
+                                                  "COUPON_DISC",
+                                                  "COUPON_MATCH_DISC"
+                                              ],
+                      "staged_column_names":  [
+                                                  "household_key",
+                                                  "BASKET_ID",
+                                                  "DAY",
+                                                  "PRODUCT_ID",
+                                                  "QUANTITY",
+                                                  "SALES_VALUE",
+                                                  "STORE_ID",
+                                                  "RETAIL_DISC",
+                                                  "TRANS_TIME",
+                                                  "WEEK_NO",
+                                                  "COUPON_DISC",
+                                                  "COUPON_MATCH_DISC"
+                                              ],
+                      "columns":  [
+                                      {
+                                          "column_name":  "household_key",
+                                          "parquet_type":  "string",
+                                          "comparison_rule":  "exact string",
+                                          "total_values_compared":  2595732,
+                                          "exact_matches":  2595732,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  0,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "exact_string":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "BASKET_ID",
+                                          "parquet_type":  "string",
+                                          "comparison_rule":  "exact string",
+                                          "total_values_compared":  2595732,
+                                          "exact_matches":  2595732,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  0,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "exact_string":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "DAY",
+                                          "parquet_type":  "int64",
+                                          "comparison_rule":  "integer numeric equality",
+                                          "total_values_compared":  2595732,
+                                          "exact_matches":  2595732,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  0,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "integer":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "PRODUCT_ID",
+                                          "parquet_type":  "string",
+                                          "comparison_rule":  "exact string",
+                                          "total_values_compared":  2595732,
+                                          "exact_matches":  2595732,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  0,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "exact_string":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "QUANTITY",
+                                          "parquet_type":  "int64",
+                                          "comparison_rule":  "integer numeric equality",
+                                          "total_values_compared":  2595732,
+                                          "exact_matches":  2595732,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  14466,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "integer":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "SALES_VALUE",
+                                          "parquet_type":  "double",
+                                          "comparison_rule":  "IEEE-754 numeric equality",
+                                          "total_values_compared":  2595732,
+                                          "exact_matches":  2595732,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  367824,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "floating":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "STORE_ID",
+                                          "parquet_type":  "string",
+                                          "comparison_rule":  "exact string",
+                                          "total_values_compared":  2595732,
+                                          "exact_matches":  2595732,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  0,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "exact_string":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "RETAIL_DISC",
+                                          "parquet_type":  "double",
+                                          "comparison_rule":  "IEEE-754 numeric equality",
+                                          "total_values_compared":  2595732,
+                                          "exact_matches":  2595732,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  1292678,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "floating":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "TRANS_TIME",
+                                          "parquet_type":  "string",
+                                          "comparison_rule":  "exact string",
+                                          "total_values_compared":  2595732,
+                                          "exact_matches":  2595732,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  165055,
+                                          "raw_values_containing_leading_zeros":  165055,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "exact_string":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0,
+                                          "raw_lexical_strings_preserved":  true
+                                      },
+                                      {
+                                          "column_name":  "WEEK_NO",
+                                          "parquet_type":  "int64",
+                                          "comparison_rule":  "integer numeric equality",
+                                          "total_values_compared":  2595732,
+                                          "exact_matches":  2595732,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  0,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "integer":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "COUPON_DISC",
+                                          "parquet_type":  "double",
+                                          "comparison_rule":  "IEEE-754 numeric equality",
+                                          "total_values_compared":  2595732,
+                                          "exact_matches":  2595732,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  2559310,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "floating":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "COUPON_MATCH_DISC",
+                                          "parquet_type":  "double",
+                                          "comparison_rule":  "IEEE-754 numeric equality",
+                                          "total_values_compared":  2595732,
+                                          "exact_matches":  2595732,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  2578283,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "floating":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      }
+                                  ],
+                      "source_rows_read":  2595732,
+                      "staged_rows_read":  2595732,
+                      "rows_compared_in_order":  2595732,
+                      "schema_matches":  true,
+                      "row_order_verified":  true,
+                      "source_unchanged":  true,
+                      "staged_output_unchanged":  true,
+                      "status":  "passed",
+                      "errors":  [
+
+                                 ],
+                      "missing_value_behavior":  {
+                                                     "raw_exact_empty_fields_total":  0,
+                                                     "raw_whitespace_only_fields_total":  0,
+                                                     "parquet_null_values_total":  0,
+                                                     "parquet_empty_strings_total":  0,
+                                                     "evidence":  "Direct source-to-Parquet scan; raw and staged hashes unchanged."
+                                                 },
+                      "processing_time_seconds":  669.011,
+                      "trans_time_fidelity":  {
+                                                  "storage_type":  "string",
+                                                  "total_values_compared":  2595732,
+                                                  "exact_string_matches":  2595732,
+                                                  "mismatches":  0,
+                                                  "raw_values_beginning_with_zero":  165055,
+                                                  "raw_values_containing_leading_zeros":  165055,
+                                                  "representative_zero_padded_values":  [
+                                                                                            {
+                                                                                                "data_record_number":  30,
+                                                                                                "raw_value":  "0946",
+                                                                                                "parquet_value":  "0946"
+                                                                                            },
+                                                                                            {
+                                                                                                "data_record_number":  31,
+                                                                                                "raw_value":  "0946",
+                                                                                                "parquet_value":  "0946"
+                                                                                            },
+                                                                                            {
+                                                                                                "data_record_number":  32,
+                                                                                                "raw_value":  "0946",
+                                                                                                "parquet_value":  "0946"
+                                                                                            },
+                                                                                            {
+                                                                                                "data_record_number":  33,
+                                                                                                "raw_value":  "0946",
+                                                                                                "parquet_value":  "0946"
+                                                                                            },
+                                                                                            {
+                                                                                                "data_record_number":  34,
+                                                                                                "raw_value":  "0946",
+                                                                                                "parquet_value":  "0946"
+                                                                                            },
+                                                                                            {
+                                                                                                "data_record_number":  35,
+                                                                                                "raw_value":  "0946",
+                                                                                                "parquet_value":  "0946"
+                                                                                            },
+                                                                                            {
+                                                                                                "data_record_number":  36,
+                                                                                                "raw_value":  "0946",
+                                                                                                "parquet_value":  "0946"
+                                                                                            },
+                                                                                            {
+                                                                                                "data_record_number":  37,
+                                                                                                "raw_value":  "0946",
+                                                                                                "parquet_value":  "0946"
+                                                                                            },
+                                                                                            {
+                                                                                                "data_record_number":  38,
+                                                                                                "raw_value":  "0946",
+                                                                                                "parquet_value":  "0946"
+                                                                                            },
+                                                                                            {
+                                                                                                "data_record_number":  39,
+                                                                                                "raw_value":  "0946",
+                                                                                                "parquet_value":  "0946"
+                                                                                            }
+                                                                                        ],
+                                                  "reason":  "Stored as string to preserve original four-digit time spelling, including leading zeros."
+                                              }
+                  },
+                  {
+                      "file_name":  "product.csv",
+                      "source_path":  "D:\\promoliftX\\data\\raw\\dunnhumby_The-Complete-Journey\\dunnhumby_The-Complete-Journey\\dunnhumby_The-Complete-Journey CSV\\product.csv",
+                      "staged_path":  "D:\\promoliftX\\data\\staged\\product.parquet",
+                      "source_size_bytes":  6429896,
+                      "staged_size_bytes":  1050784,
+                      "source_sha256_before":  "7ecbcec41e0f1e5a51b43a359965cc50dc5586a2b900a378b64032750fedc949",
+                      "source_sha256_after":  "7ecbcec41e0f1e5a51b43a359965cc50dc5586a2b900a378b64032750fedc949",
+                      "staged_sha256_before":  "4c6fa85bad92e11116201b816276311dca85337b9411454ae006bceb79b77929",
+                      "staged_sha256_after":  "4c6fa85bad92e11116201b816276311dca85337b9411454ae006bceb79b77929",
+                      "source_column_names":  [
+                                                  "PRODUCT_ID",
+                                                  "MANUFACTURER",
+                                                  "DEPARTMENT",
+                                                  "BRAND",
+                                                  "COMMODITY_DESC",
+                                                  "SUB_COMMODITY_DESC",
+                                                  "CURR_SIZE_OF_PRODUCT"
+                                              ],
+                      "staged_column_names":  [
+                                                  "PRODUCT_ID",
+                                                  "MANUFACTURER",
+                                                  "DEPARTMENT",
+                                                  "BRAND",
+                                                  "COMMODITY_DESC",
+                                                  "SUB_COMMODITY_DESC",
+                                                  "CURR_SIZE_OF_PRODUCT"
+                                              ],
+                      "columns":  [
+                                      {
+                                          "column_name":  "PRODUCT_ID",
+                                          "parquet_type":  "string",
+                                          "comparison_rule":  "exact string",
+                                          "total_values_compared":  92353,
+                                          "exact_matches":  92353,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  0,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "exact_string":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "MANUFACTURER",
+                                          "parquet_type":  "int64",
+                                          "comparison_rule":  "integer numeric equality",
+                                          "total_values_compared":  92353,
+                                          "exact_matches":  92353,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  0,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "integer":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "DEPARTMENT",
+                                          "parquet_type":  "string",
+                                          "comparison_rule":  "exact string",
+                                          "total_values_compared":  92353,
+                                          "exact_matches":  92353,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  15,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  0,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "exact_string":  0
+                                                             },
+                                          "raw_blank_values":  15,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "BRAND",
+                                          "parquet_type":  "string",
+                                          "comparison_rule":  "exact string",
+                                          "total_values_compared":  92353,
+                                          "exact_matches":  92353,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  0,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  0,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "exact_string":  0
+                                                             },
+                                          "raw_blank_values":  0,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "COMMODITY_DESC",
+                                          "parquet_type":  "string",
+                                          "comparison_rule":  "exact string",
+                                          "total_values_compared":  92353,
+                                          "exact_matches":  92353,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  15,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  0,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "exact_string":  0
+                                                             },
+                                          "raw_blank_values":  15,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "SUB_COMMODITY_DESC",
+                                          "parquet_type":  "string",
+                                          "comparison_rule":  "exact string",
+                                          "total_values_compared":  92353,
+                                          "exact_matches":  92353,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  15,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  0,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "exact_string":  0
+                                                             },
+                                          "raw_blank_values":  15,
+                                          "parquet_blank_values":  0
+                                      },
+                                      {
+                                          "column_name":  "CURR_SIZE_OF_PRODUCT",
+                                          "parquet_type":  "string",
+                                          "comparison_rule":  "exact string",
+                                          "total_values_compared":  92353,
+                                          "exact_matches":  92353,
+                                          "mismatches":  0,
+                                          "raw_exact_empty_fields":  0,
+                                          "raw_whitespace_only_fields":  30607,
+                                          "parquet_null_values":  0,
+                                          "parquet_empty_strings":  0,
+                                          "raw_values_beginning_with_zero":  93,
+                                          "raw_values_containing_leading_zeros":  0,
+                                          "representative_mismatches":  [
+
+                                                                        ],
+                                          "mismatch_kinds":  {
+                                                                 "exact_string":  0
+                                                             },
+                                          "raw_blank_values":  30607,
+                                          "parquet_blank_values":  0
+                                      }
+                                  ],
+                      "source_rows_read":  92353,
+                      "staged_rows_read":  92353,
+                      "rows_compared_in_order":  92353,
+                      "schema_matches":  true,
+                      "row_order_verified":  true,
+                      "source_unchanged":  true,
+                      "staged_output_unchanged":  true,
+                      "status":  "passed",
+                      "errors":  [
+
+                                 ],
+                      "missing_value_behavior":  {
+                                                     "raw_exact_empty_fields_total":  0,
+                                                     "raw_whitespace_only_fields_total":  30652,
+                                                     "parquet_null_values_total":  0,
+                                                     "parquet_empty_strings_total":  0
+                                                 },
+                      "processing_time_seconds":  12.217,
+                      "manufacturer_analysis":  {
+                                                    "rows_inspected":  92353,
+                                                    "distinct_raw_values":  6476,
+                                                    "all_nonblank_values_parse_as_base10_integer":  true,
+                                                    "raw_values_with_leading_zero_format":  0,
+                                                    "representative_distinct_values":  [
+                                                                                           "1",
+                                                                                           "10",
+                                                                                           "100",
+                                                                                           "1000",
+                                                                                           "1001",
+                                                                                           "1002",
+                                                                                           "1003",
+                                                                                           "1004",
+                                                                                           "1005",
+                                                                                           "1006",
+                                                                                           "1007",
+                                                                                           "1008",
+                                                                                           "1009",
+                                                                                           "101",
+                                                                                           "1010",
+                                                                                           "1011",
+                                                                                           "1012",
+                                                                                           "1013",
+                                                                                           "1014",
+                                                                                           "1015",
+                                                                                           "1016",
+                                                                                           "1017",
+                                                                                           "1018",
+                                                                                           "1019",
+                                                                                           "102",
+                                                                                           "1020",
+                                                                                           "1021",
+                                                                                           "1022",
+                                                                                           "1023",
+                                                                                           "1024"
+                                                                                       ],
+                                                    "most_common_values":  [
+                                                                               {
+                                                                                   "value":  "69",
+                                                                                   "count":  12676
+                                                                               },
+                                                                               {
+                                                                                   "value":  "2",
+                                                                                   "count":  1411
+                                                                               },
+                                                                               {
+                                                                                   "value":  "5423",
+                                                                                   "count":  1376
+                                                                               },
+                                                                               {
+                                                                                   "value":  "764",
+                                                                                   "count":  1332
+                                                                               },
+                                                                               {
+                                                                                   "value":  "1407",
+                                                                                   "count":  1210
+                                                                               },
+                                                                               {
+                                                                                   "value":  "693",
+                                                                                   "count":  979
+                                                                               },
+                                                                               {
+                                                                                   "value":  "544",
+                                                                                   "count":  915
+                                                                               },
+                                                                               {
+                                                                                   "value":  "5143",
+                                                                                   "count":  771
+                                                                               },
+                                                                               {
+                                                                                   "value":  "1046",
+                                                                                   "count":  717
+                                                                               },
+                                                                               {
+                                                                                   "value":  "1251",
+                                                                                   "count":  685
+                                                                               },
+                                                                               {
+                                                                                   "value":  "673",
+                                                                                   "count":  682
+                                                                               },
+                                                                               {
+                                                                                   "value":  "317",
+                                                                                   "count":  669
+                                                                               },
+                                                                               {
+                                                                                   "value":  "895",
+                                                                                   "count":  642
+                                                                               },
+                                                                               {
+                                                                                   "value":  "194",
+                                                                                   "count":  641
+                                                                               },
+                                                                               {
+                                                                                   "value":  "1628",
+                                                                                   "count":  589
+                                                                               },
+                                                                               {
+                                                                                   "value":  "103",
+                                                                                   "count":  535
+                                                                               },
+                                                                               {
+                                                                                   "value":  "177",
+                                                                                   "count":  532
+                                                                               },
+                                                                               {
+                                                                                   "value":  "958",
+                                                                                   "count":  526
+                                                                               },
+                                                                               {
+                                                                                   "value":  "857",
+                                                                                   "count":  512
+                                                                               },
+                                                                               {
+                                                                                   "value":  "1075",
+                                                                                   "count":  490
+                                                                               }
+                                                                           ],
+                                                    "observed_parquet_type":  "int64",
+                                                    "recommendation":  "Retain int64 for compact lossless storage; treat MANUFACTURER as a categorical code rather than a continuous measure."
+                                                }
+                  }
+              ],
+    "columns_checked":  {
+                            "transaction_data.csv":  [
+                                                         {
+                                                             "column_name":  "household_key",
+                                                             "parquet_type":  "string",
+                                                             "comparison_rule":  "exact string",
+                                                             "total_values_compared":  2595732,
+                                                             "exact_matches":  2595732,
+                                                             "mismatches":  0,
+                                                             "raw_exact_empty_fields":  0,
+                                                             "raw_whitespace_only_fields":  0,
+                                                             "parquet_null_values":  0,
+                                                             "parquet_empty_strings":  0,
+                                                             "raw_values_beginning_with_zero":  0,
+                                                             "raw_values_containing_leading_zeros":  0,
+                                                             "representative_mismatches":  [
+
+                                                                                           ],
+                                                             "mismatch_kinds":  {
+                                                                                    "exact_string":  0
+                                                                                },
+                                                             "raw_blank_values":  0,
+                                                             "parquet_blank_values":  0
+                                                         },
+                                                         {
+                                                             "column_name":  "BASKET_ID",
+                                                             "parquet_type":  "string",
+                                                             "comparison_rule":  "exact string",
+                                                             "total_values_compared":  2595732,
+                                                             "exact_matches":  2595732,
+                                                             "mismatches":  0,
+                                                             "raw_exact_empty_fields":  0,
+                                                             "raw_whitespace_only_fields":  0,
+                                                             "parquet_null_values":  0,
+                                                             "parquet_empty_strings":  0,
+                                                             "raw_values_beginning_with_zero":  0,
+                                                             "raw_values_containing_leading_zeros":  0,
+                                                             "representative_mismatches":  [
+
+                                                                                           ],
+                                                             "mismatch_kinds":  {
+                                                                                    "exact_string":  0
+                                                                                },
+                                                             "raw_blank_values":  0,
+                                                             "parquet_blank_values":  0
+                                                         },
+                                                         {
+                                                             "column_name":  "DAY",
+                                                             "parquet_type":  "int64",
+                                                             "comparison_rule":  "integer numeric equality",
+                                                             "total_values_compared":  2595732,
+                                                             "exact_matches":  2595732,
+                                                             "mismatches":  0,
+                                                             "raw_exact_empty_fields":  0,
+                                                             "raw_whitespace_only_fields":  0,
+                                                             "parquet_null_values":  0,
+                                                             "parquet_empty_strings":  0,
+                                                             "raw_values_beginning_with_zero":  0,
+                                                             "raw_values_containing_leading_zeros":  0,
+                                                             "representative_mismatches":  [
+
+                                                                                           ],
+                                                             "mismatch_kinds":  {
+                                                                                    "integer":  0
+                                                                                },
+                                                             "raw_blank_values":  0,
+                                                             "parquet_blank_values":  0
+                                                         },
+                                                         {
+                                                             "column_name":  "PRODUCT_ID",
+                                                             "parquet_type":  "string",
+                                                             "comparison_rule":  "exact string",
+                                                             "total_values_compared":  2595732,
+                                                             "exact_matches":  2595732,
+                                                             "mismatches":  0,
+                                                             "raw_exact_empty_fields":  0,
+                                                             "raw_whitespace_only_fields":  0,
+                                                             "parquet_null_values":  0,
+                                                             "parquet_empty_strings":  0,
+                                                             "raw_values_beginning_with_zero":  0,
+                                                             "raw_values_containing_leading_zeros":  0,
+                                                             "representative_mismatches":  [
+
+                                                                                           ],
+                                                             "mismatch_kinds":  {
+                                                                                    "exact_string":  0
+                                                                                },
+                                                             "raw_blank_values":  0,
+                                                             "parquet_blank_values":  0
+                                                         },
+                                                         {
+                                                             "column_name":  "QUANTITY",
+                                                             "parquet_type":  "int64",
+                                                             "comparison_rule":  "integer numeric equality",
+                                                             "total_values_compared":  2595732,
+                                                             "exact_matches":  2595732,
+                                                             "mismatches":  0,
+                                                             "raw_exact_empty_fields":  0,
+                                                             "raw_whitespace_only_fields":  0,
+                                                             "parquet_null_values":  0,
+                                                             "parquet_empty_strings":  0,
+                                                             "raw_values_beginning_with_zero":  14466,
+                                                             "raw_values_containing_leading_zeros":  0,
+                                                             "representative_mismatches":  [
+
+                                                                                           ],
+                                                             "mismatch_kinds":  {
+                                                                                    "integer":  0
+                                                                                },
+                                                             "raw_blank_values":  0,
+                                                             "parquet_blank_values":  0
+                                                         },
+                                                         {
+                                                             "column_name":  "SALES_VALUE",
+                                                             "parquet_type":  "double",
+                                                             "comparison_rule":  "IEEE-754 numeric equality",
+                                                             "total_values_compared":  2595732,
+                                                             "exact_matches":  2595732,
+                                                             "mismatches":  0,
+                                                             "raw_exact_empty_fields":  0,
+                                                             "raw_whitespace_only_fields":  0,
+                                                             "parquet_null_values":  0,
+                                                             "parquet_empty_strings":  0,
+                                                             "raw_values_beginning_with_zero":  367824,
+                                                             "raw_values_containing_leading_zeros":  0,
+                                                             "representative_mismatches":  [
+
+                                                                                           ],
+                                                             "mismatch_kinds":  {
+                                                                                    "floating":  0
+                                                                                },
+                                                             "raw_blank_values":  0,
+                                                             "parquet_blank_values":  0
+                                                         },
+                                                         {
+                                                             "column_name":  "STORE_ID",
+                                                             "parquet_type":  "string",
+                                                             "comparison_rule":  "exact string",
+                                                             "total_values_compared":  2595732,
+                                                             "exact_matches":  2595732,
+                                                             "mismatches":  0,
+                                                             "raw_exact_empty_fields":  0,
+                                                             "raw_whitespace_only_fields":  0,
+                                                             "parquet_null_values":  0,
+                                                             "parquet_empty_strings":  0,
+                                                             "raw_values_beginning_with_zero":  0,
+                                                             "raw_values_containing_leading_zeros":  0,
+                                                             "representative_mismatches":  [
+
+                                                                                           ],
+                                                             "mismatch_kinds":  {
+                                                                                    "exact_string":  0
+                                                                                },
+                                                             "raw_blank_values":  0,
+                                                             "parquet_blank_values":  0
+                                                         },
+                                                         {
+                                                             "column_name":  "RETAIL_DISC",
+                                                             "parquet_type":  "double",
+                                                             "comparison_rule":  "IEEE-754 numeric equality",
+                                                             "total_values_compared":  2595732,
+                                                             "exact_matches":  2595732,
+                                                             "mismatches":  0,
+                                                             "raw_exact_empty_fields":  0,
+                                                             "raw_whitespace_only_fields":  0,
+                                                             "parquet_null_values":  0,
+                                                             "parquet_empty_strings":  0,
+                                                             "raw_values_beginning_with_zero":  1292678,
+                                                             "raw_values_containing_leading_zeros":  0,
+                                                             "representative_mismatches":  [
+
+                                                                                           ],
+                                                             "mismatch_kinds":  {
+                                                                                    "floating":  0
+                                                                                },
+                                                             "raw_blank_values":  0,
+                                                             "parquet_blank_values":  0
+                                                         },
+                                                         {
+                                                             "column_name":  "TRANS_TIME",
+                                                             "parquet_type":  "string",
+                                                             "comparison_rule":  "exact string",
+                                                             "total_values_compared":  2595732,
+                                                             "exact_matches":  2595732,
+                                                             "mismatches":  0,
+                                                             "raw_exact_empty_fields":  0,
+                                                             "raw_whitespace_only_fields":  0,
+                                                             "parquet_null_values":  0,
+                                                             "parquet_empty_strings":  0,
+                                                             "raw_values_beginning_with_zero":  165055,
+                                                             "raw_values_containing_leading_zeros":  165055,
+                                                             "representative_mismatches":  [
+
+                                                                                           ],
+                                                             "mismatch_kinds":  {
+                                                                                    "exact_string":  0
+                                                                                },
+                                                             "raw_blank_values":  0,
+                                                             "parquet_blank_values":  0,
+                                                             "raw_lexical_strings_preserved":  true
+                                                         },
+                                                         {
+                                                             "column_name":  "WEEK_NO",
+                                                             "parquet_type":  "int64",
+                                                             "comparison_rule":  "integer numeric equality",
+                                                             "total_values_compared":  2595732,
+                                                             "exact_matches":  2595732,
+                                                             "mismatches":  0,
+                                                             "raw_exact_empty_fields":  0,
+                                                             "raw_whitespace_only_fields":  0,
+                                                             "parquet_null_values":  0,
+                                                             "parquet_empty_strings":  0,
+                                                             "raw_values_beginning_with_zero":  0,
+                                                             "raw_values_containing_leading_zeros":  0,
+                                                             "representative_mismatches":  [
+
+                                                                                           ],
+                                                             "mismatch_kinds":  {
+                                                                                    "integer":  0
+                                                                                },
+                                                             "raw_blank_values":  0,
+                                                             "parquet_blank_values":  0
+                                                         },
+                                                         {
+                                                             "column_name":  "COUPON_DISC",
+                                                             "parquet_type":  "double",
+                                                             "comparison_rule":  "IEEE-754 numeric equality",
+                                                             "total_values_compared":  2595732,
+                                                             "exact_matches":  2595732,
+                                                             "mismatches":  0,
+                                                             "raw_exact_empty_fields":  0,
+                                                             "raw_whitespace_only_fields":  0,
+                                                             "parquet_null_values":  0,
+                                                             "parquet_empty_strings":  0,
+                                                             "raw_values_beginning_with_zero":  2559310,
+                                                             "raw_values_containing_leading_zeros":  0,
+                                                             "representative_mismatches":  [
+
+                                                                                           ],
+                                                             "mismatch_kinds":  {
+                                                                                    "floating":  0
+                                                                                },
+                                                             "raw_blank_values":  0,
+                                                             "parquet_blank_values":  0
+                                                         },
+                                                         {
+                                                             "column_name":  "COUPON_MATCH_DISC",
+                                                             "parquet_type":  "double",
+                                                             "comparison_rule":  "IEEE-754 numeric equality",
+                                                             "total_values_compared":  2595732,
+                                                             "exact_matches":  2595732,
+                                                             "mismatches":  0,
+                                                             "raw_exact_empty_fields":  0,
+                                                             "raw_whitespace_only_fields":  0,
+                                                             "parquet_null_values":  0,
+                                                             "parquet_empty_strings":  0,
+                                                             "raw_values_beginning_with_zero":  2578283,
+                                                             "raw_values_containing_leading_zeros":  0,
+                                                             "representative_mismatches":  [
+
+                                                                                           ],
+                                                             "mismatch_kinds":  {
+                                                                                    "floating":  0
+                                                                                },
+                                                             "raw_blank_values":  0,
+                                                             "parquet_blank_values":  0
+                                                         }
+                                                     ],
+                            "product.csv":  [
+                                                {
+                                                    "column_name":  "PRODUCT_ID",
+                                                    "parquet_type":  "string",
+                                                    "comparison_rule":  "exact string",
+                                                    "total_values_compared":  92353,
+                                                    "exact_matches":  92353,
+                                                    "mismatches":  0,
+                                                    "raw_exact_empty_fields":  0,
+                                                    "raw_whitespace_only_fields":  0,
+                                                    "parquet_null_values":  0,
+                                                    "parquet_empty_strings":  0,
+                                                    "raw_values_beginning_with_zero":  0,
+                                                    "raw_values_containing_leading_zeros":  0,
+                                                    "representative_mismatches":  [
+
+                                                                                  ],
+                                                    "mismatch_kinds":  {
+                                                                           "exact_string":  0
+                                                                       },
+                                                    "raw_blank_values":  0,
+                                                    "parquet_blank_values":  0
+                                                },
+                                                {
+                                                    "column_name":  "MANUFACTURER",
+                                                    "parquet_type":  "int64",
+                                                    "comparison_rule":  "integer numeric equality",
+                                                    "total_values_compared":  92353,
+                                                    "exact_matches":  92353,
+                                                    "mismatches":  0,
+                                                    "raw_exact_empty_fields":  0,
+                                                    "raw_whitespace_only_fields":  0,
+                                                    "parquet_null_values":  0,
+                                                    "parquet_empty_strings":  0,
+                                                    "raw_values_beginning_with_zero":  0,
+                                                    "raw_values_containing_leading_zeros":  0,
+                                                    "representative_mismatches":  [
+
+                                                                                  ],
+                                                    "mismatch_kinds":  {
+                                                                           "integer":  0
+                                                                       },
+                                                    "raw_blank_values":  0,
+                                                    "parquet_blank_values":  0
+                                                },
+                                                {
+                                                    "column_name":  "DEPARTMENT",
+                                                    "parquet_type":  "string",
+                                                    "comparison_rule":  "exact string",
+                                                    "total_values_compared":  92353,
+                                                    "exact_matches":  92353,
+                                                    "mismatches":  0,
+                                                    "raw_exact_empty_fields":  0,
+                                                    "raw_whitespace_only_fields":  15,
+                                                    "parquet_null_values":  0,
+                                                    "parquet_empty_strings":  0,
+                                                    "raw_values_beginning_with_zero":  0,
+                                                    "raw_values_containing_leading_zeros":  0,
+                                                    "representative_mismatches":  [
+
+                                                                                  ],
+                                                    "mismatch_kinds":  {
+                                                                           "exact_string":  0
+                                                                       },
+                                                    "raw_blank_values":  15,
+                                                    "parquet_blank_values":  0
+                                                },
+                                                {
+                                                    "column_name":  "BRAND",
+                                                    "parquet_type":  "string",
+                                                    "comparison_rule":  "exact string",
+                                                    "total_values_compared":  92353,
+                                                    "exact_matches":  92353,
+                                                    "mismatches":  0,
+                                                    "raw_exact_empty_fields":  0,
+                                                    "raw_whitespace_only_fields":  0,
+                                                    "parquet_null_values":  0,
+                                                    "parquet_empty_strings":  0,
+                                                    "raw_values_beginning_with_zero":  0,
+                                                    "raw_values_containing_leading_zeros":  0,
+                                                    "representative_mismatches":  [
+
+                                                                                  ],
+                                                    "mismatch_kinds":  {
+                                                                           "exact_string":  0
+                                                                       },
+                                                    "raw_blank_values":  0,
+                                                    "parquet_blank_values":  0
+                                                },
+                                                {
+                                                    "column_name":  "COMMODITY_DESC",
+                                                    "parquet_type":  "string",
+                                                    "comparison_rule":  "exact string",
+                                                    "total_values_compared":  92353,
+                                                    "exact_matches":  92353,
+                                                    "mismatches":  0,
+                                                    "raw_exact_empty_fields":  0,
+                                                    "raw_whitespace_only_fields":  15,
+                                                    "parquet_null_values":  0,
+                                                    "parquet_empty_strings":  0,
+                                                    "raw_values_beginning_with_zero":  0,
+                                                    "raw_values_containing_leading_zeros":  0,
+                                                    "representative_mismatches":  [
+
+                                                                                  ],
+                                                    "mismatch_kinds":  {
+                                                                           "exact_string":  0
+                                                                       },
+                                                    "raw_blank_values":  15,
+                                                    "parquet_blank_values":  0
+                                                },
+                                                {
+                                                    "column_name":  "SUB_COMMODITY_DESC",
+                                                    "parquet_type":  "string",
+                                                    "comparison_rule":  "exact string",
+                                                    "total_values_compared":  92353,
+                                                    "exact_matches":  92353,
+                                                    "mismatches":  0,
+                                                    "raw_exact_empty_fields":  0,
+                                                    "raw_whitespace_only_fields":  15,
+                                                    "parquet_null_values":  0,
+                                                    "parquet_empty_strings":  0,
+                                                    "raw_values_beginning_with_zero":  0,
+                                                    "raw_values_containing_leading_zeros":  0,
+                                                    "representative_mismatches":  [
+
+                                                                                  ],
+                                                    "mismatch_kinds":  {
+                                                                           "exact_string":  0
+                                                                       },
+                                                    "raw_blank_values":  15,
+                                                    "parquet_blank_values":  0
+                                                },
+                                                {
+                                                    "column_name":  "CURR_SIZE_OF_PRODUCT",
+                                                    "parquet_type":  "string",
+                                                    "comparison_rule":  "exact string",
+                                                    "total_values_compared":  92353,
+                                                    "exact_matches":  92353,
+                                                    "mismatches":  0,
+                                                    "raw_exact_empty_fields":  0,
+                                                    "raw_whitespace_only_fields":  30607,
+                                                    "parquet_null_values":  0,
+                                                    "parquet_empty_strings":  0,
+                                                    "raw_values_beginning_with_zero":  93,
+                                                    "raw_values_containing_leading_zeros":  0,
+                                                    "representative_mismatches":  [
+
+                                                                                  ],
+                                                    "mismatch_kinds":  {
+                                                                           "exact_string":  0
+                                                                       },
+                                                    "raw_blank_values":  30607,
+                                                    "parquet_blank_values":  0
+                                                }
+                                            ]
+                        },
+    "identifier_findings":  {
+                                "transaction_data.csv":  [
+                                                             {
+                                                                 "column_name":  "household_key",
+                                                                 "total_values_compared":  2595732,
+                                                                 "exact_matches":  2595732,
+                                                                 "mismatches":  0,
+                                                                 "raw_blank_values":  0,
+                                                                 "parquet_null_values":  0,
+                                                                 "raw_values_beginning_with_zero":  0,
+                                                                 "raw_values_containing_leading_zeros":  0,
+                                                                 "representative_mismatches":  [
+
+                                                                                               ]
+                                                             },
+                                                             {
+                                                                 "column_name":  "BASKET_ID",
+                                                                 "total_values_compared":  2595732,
+                                                                 "exact_matches":  2595732,
+                                                                 "mismatches":  0,
+                                                                 "raw_blank_values":  0,
+                                                                 "parquet_null_values":  0,
+                                                                 "raw_values_beginning_with_zero":  0,
+                                                                 "raw_values_containing_leading_zeros":  0,
+                                                                 "representative_mismatches":  [
+
+                                                                                               ]
+                                                             },
+                                                             {
+                                                                 "column_name":  "PRODUCT_ID",
+                                                                 "total_values_compared":  2595732,
+                                                                 "exact_matches":  2595732,
+                                                                 "mismatches":  0,
+                                                                 "raw_blank_values":  0,
+                                                                 "parquet_null_values":  0,
+                                                                 "raw_values_beginning_with_zero":  0,
+                                                                 "raw_values_containing_leading_zeros":  0,
+                                                                 "representative_mismatches":  [
+
+                                                                                               ]
+                                                             },
+                                                             {
+                                                                 "column_name":  "STORE_ID",
+                                                                 "total_values_compared":  2595732,
+                                                                 "exact_matches":  2595732,
+                                                                 "mismatches":  0,
+                                                                 "raw_blank_values":  0,
+                                                                 "parquet_null_values":  0,
+                                                                 "raw_values_beginning_with_zero":  0,
+                                                                 "raw_values_containing_leading_zeros":  0,
+                                                                 "representative_mismatches":  [
+
+                                                                                               ]
+                                                             }
+                                                         ],
+                                "product.csv":  [
+                                                    {
+                                                        "column_name":  "PRODUCT_ID",
+                                                        "total_values_compared":  92353,
+                                                        "exact_matches":  92353,
+                                                        "mismatches":  0,
+                                                        "raw_blank_values":  0,
+                                                        "parquet_null_values":  0,
+                                                        "raw_values_beginning_with_zero":  0,
+                                                        "raw_values_containing_leading_zeros":  0,
+                                                        "representative_mismatches":  [
+
+                                                                                      ]
+                                                    }
+                                                ]
+                            },
+    "manufacturer_recommendation":  {
+                                        "rows_inspected":  92353,
+                                        "distinct_raw_values":  6476,
+                                        "all_nonblank_values_parse_as_base10_integer":  true,
+                                        "raw_values_with_leading_zero_format":  0,
+                                        "representative_distinct_values":  [
+                                                                               "1",
+                                                                               "10",
+                                                                               "100",
+                                                                               "1000",
+                                                                               "1001",
+                                                                               "1002",
+                                                                               "1003",
+                                                                               "1004",
+                                                                               "1005",
+                                                                               "1006",
+                                                                               "1007",
+                                                                               "1008",
+                                                                               "1009",
+                                                                               "101",
+                                                                               "1010",
+                                                                               "1011",
+                                                                               "1012",
+                                                                               "1013",
+                                                                               "1014",
+                                                                               "1015",
+                                                                               "1016",
+                                                                               "1017",
+                                                                               "1018",
+                                                                               "1019",
+                                                                               "102",
+                                                                               "1020",
+                                                                               "1021",
+                                                                               "1022",
+                                                                               "1023",
+                                                                               "1024"
+                                                                           ],
+                                        "most_common_values":  [
+                                                                   {
+                                                                       "value":  "69",
+                                                                       "count":  12676
+                                                                   },
+                                                                   {
+                                                                       "value":  "2",
+                                                                       "count":  1411
+                                                                   },
+                                                                   {
+                                                                       "value":  "5423",
+                                                                       "count":  1376
+                                                                   },
+                                                                   {
+                                                                       "value":  "764",
+                                                                       "count":  1332
+                                                                   },
+                                                                   {
+                                                                       "value":  "1407",
+                                                                       "count":  1210
+                                                                   },
+                                                                   {
+                                                                       "value":  "693",
+                                                                       "count":  979
+                                                                   },
+                                                                   {
+                                                                       "value":  "544",
+                                                                       "count":  915
+                                                                   },
+                                                                   {
+                                                                       "value":  "5143",
+                                                                       "count":  771
+                                                                   },
+                                                                   {
+                                                                       "value":  "1046",
+                                                                       "count":  717
+                                                                   },
+                                                                   {
+                                                                       "value":  "1251",
+                                                                       "count":  685
+                                                                   },
+                                                                   {
+                                                                       "value":  "673",
+                                                                       "count":  682
+                                                                   },
+                                                                   {
+                                                                       "value":  "317",
+                                                                       "count":  669
+                                                                   },
+                                                                   {
+                                                                       "value":  "895",
+                                                                       "count":  642
+                                                                   },
+                                                                   {
+                                                                       "value":  "194",
+                                                                       "count":  641
+                                                                   },
+                                                                   {
+                                                                       "value":  "1628",
+                                                                       "count":  589
+                                                                   },
+                                                                   {
+                                                                       "value":  "103",
+                                                                       "count":  535
+                                                                   },
+                                                                   {
+                                                                       "value":  "177",
+                                                                       "count":  532
+                                                                   },
+                                                                   {
+                                                                       "value":  "958",
+                                                                       "count":  526
+                                                                   },
+                                                                   {
+                                                                       "value":  "857",
+                                                                       "count":  512
+                                                                   },
+                                                                   {
+                                                                       "value":  "1075",
+                                                                       "count":  490
+                                                                   }
+                                                               ],
+                                        "observed_parquet_type":  "int64",
+                                        "recommendation":  "Retain int64 for compact lossless storage; treat MANUFACTURER as a categorical code rather than a continuous measure."
+                                    },
+    "additional_fidelity_checks":  {
+                                       "numeric_transaction_columns":  "Compared all columns; numeric-valued transaction fields matched using type-aware integer/floating equality, and TRANS_TIME was compared as an exact string.",
+                                       "all_product_columns":  "All product fields compared row-by-row; MANUFACTURER remains int64.",
+                                       "missing_value_behavior":  "Raw and Parquet blank/null counts are reported independently per column and file.",
+                                       "row_order":  "Sequential row alignment verified with zero cell mismatches."
+                                   },
+    "limitations":  [
+                        "Only transaction_data.csv and product.csv were requested and audited; other six sources are outside this approval.",
+                        "Identical duplicate rows are indistinguishable as records; their multiplicity and sequential positions were retained and compared.",
+                        "Floating fields are compared by parsed IEEE-754 value, not original numeric lexical formatting."
+                    ],
+    "final_recommendation_on_module_03_approval":  "Approve the two-file Module 03 staging result for exact value fidelity: both complete row-by-row audits passed with zero mismatches, row counts and order preserved, and raw/staged hashes unchanged. This approval does not cover the other six source files.",
+    "total_processing_time_seconds":  681.264,
+    "errors":  [
+
+               ]
+}

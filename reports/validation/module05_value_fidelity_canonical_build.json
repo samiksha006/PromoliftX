@@ -1,0 +1,79 @@
+{
+  "validator": "module05_value_fidelity",
+  "generated_utc": "2026-11-27T02:29:20.041150+00:00",
+  "method": "Exact value comparison of every row against raw CSV; Decimal equality for money fields; household_dim_key recomputed independently from hh_demographic.csv.",
+  "files": {
+    "transactions_csv": {
+      "name": "transaction_data.csv",
+      "sha256": "3a685c0729cef664d634486189f774518b84f53cde7cbf701a5963238692b476",
+      "size_bytes": 141742346
+    },
+    "product_csv": {
+      "name": "product.csv",
+      "sha256": "7ecbcec41e0f1e5a51b43a359965cc50dc5586a2b900a378b64032750fedc949",
+      "size_bytes": 6429896
+    },
+    "household_csv": {
+      "name": "hh_demographic.csv",
+      "sha256": "3764c70d5e38b5da1206ab6d60788236d2b2e31ae3168f6382ed5880a0101123",
+      "size_bytes": 43233
+    },
+    "fact_parquet": {
+      "name": "fact_transactions.parquet",
+      "sha256": "6f47b4785750d4c4e89dd776f113890df6a2c8e43e65cfb1b4a80309579b099c",
+      "size_bytes": 23163892
+    },
+    "dim_product_parquet": {
+      "name": "dim_product.parquet",
+      "sha256": "f1adb43231d0814e799640e8e2f9f9d7d3b9153482a9c48205a62172bde8986d",
+      "size_bytes": 1055646
+    },
+    "dim_household_parquet": {
+      "name": "dim_household.parquet",
+      "sha256": "e3fcbd1de27e52f0fcfbf3b59a041dd9c3e58a25ed9709d0e7e56bb90f7aec91",
+      "size_bytes": 7811
+    }
+  },
+  "demographic_household_count_in_source": 801,
+  "fact": {
+    "rows_compared": 2595732,
+    "mismatch_counts": {},
+    "mismatch_examples": {},
+    "group_row_counts": {
+      "with_demographic_record": 1427303,
+      "no_demographic_record": 1168429
+    },
+    "group_distinct_households": {
+      "with_demographic_record": 801,
+      "no_demographic_record": 1699
+    },
+    "group_exact_sums_from_source": {
+      "with_demographic_record": {
+        "SALES_VALUE": "4497716.260000000000009214852",
+        "RETAIL_DISC": "-763300.9699999999999997710165",
+        "COUPON_DISC": "-27751.31",
+        "COUPON_MATCH_DISC": "-5306.53"
+      },
+      "no_demographic_record": {
+        "SALES_VALUE": "3559746.820000000000006994404",
+        "RETAIL_DISC": "-635033.8699999999999997085693",
+        "COUPON_DISC": "-14860.23",
+        "COUPON_MATCH_DISC": "-2269.28"
+      }
+    }
+  },
+  "dim_product": {
+    "rows_compared": 92353,
+    "dimension_rows": 92353,
+    "mismatch_counts": {},
+    "mismatch_examples": {}
+  },
+  "dim_household": {
+    "rows_compared": 801,
+    "dimension_rows": 802,
+    "mismatch_counts": {},
+    "mismatch_examples": {}
+  },
+  "status": "PASS",
+  "failures": []
+}

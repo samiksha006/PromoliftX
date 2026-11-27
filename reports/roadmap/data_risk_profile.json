@@ -1,0 +1,340 @@
+{
+  "fact_rows": 2595732,
+  "quantity": {
+    "min": 0,
+    "max": 89638,
+    "quantiles_50_90_99_99.9_99.99": [
+      1.0,
+      2.0,
+      10.0,
+      16943.53799999971,
+      25011.0
+    ],
+    "rows_gt_10": 25406,
+    "rows_gt_100": 23136,
+    "rows_gt_1000": 23101,
+    "rows_gt_10000": 13045,
+    "rows_eq_0": 14466,
+    "rows_lt_0": 0
+  },
+  "zero_sales": {
+    "rows_sales_eq_0": 18850,
+    "of_which_qty_gt_0": 4451,
+    "of_which_qty_eq_0": 14399,
+    "rows_sales_lt_0": 0,
+    "rows_qty_eq_0_and_sales_ne_0": 67,
+    "zero_sales_rows_with_nonzero_coupon_disc": 4998,
+    "zero_sales_rows_with_nonzero_retail_disc": 3773
+  },
+  "discount_sign": {
+    "RETAIL_DISC": {
+      "lt_0": 1303026,
+      "eq_0": 1292670,
+      "gt_0": 36,
+      "min": -180.0,
+      "max": 3.99
+    },
+    "COUPON_DISC": {
+      "lt_0": 36422,
+      "eq_0": 2559310,
+      "gt_0": 0,
+      "min": -55.93,
+      "max": 0.0
+    },
+    "COUPON_MATCH_DISC": {
+      "lt_0": 17449,
+      "eq_0": 2578283,
+      "gt_0": 0,
+      "min": -7.7,
+      "max": 0.0
+    },
+    "rows_abs_retail_disc_gt_sales_value": 69204
+  },
+  "time": {
+    "day_min": 1,
+    "day_max": 711,
+    "week_min": 1,
+    "week_max": 102,
+    "rows_where_week_ne_ceil_day_over_7": 694450,
+    "distinct_days": 711,
+    "distinct_weeks": 102
+  },
+  "campaigns": {
+    "windows": {
+      "1": {
+        "start_day": 346,
+        "end_day": 383,
+        "type": "TypeB",
+        "households_assigned": 13,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "2": {
+        "start_day": 351,
+        "end_day": 383,
+        "type": "TypeB",
+        "households_assigned": 48,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "3": {
+        "start_day": 356,
+        "end_day": 412,
+        "type": "TypeC",
+        "households_assigned": 12,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "4": {
+        "start_day": 372,
+        "end_day": 404,
+        "type": "TypeB",
+        "households_assigned": 81,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "5": {
+        "start_day": 377,
+        "end_day": 411,
+        "type": "TypeB",
+        "households_assigned": 166,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "6": {
+        "start_day": 393,
+        "end_day": 425,
+        "type": "TypeC",
+        "households_assigned": 65,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "7": {
+        "start_day": 398,
+        "end_day": 432,
+        "type": "TypeB",
+        "households_assigned": 198,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "8": {
+        "start_day": 412,
+        "end_day": 460,
+        "type": "TypeA",
+        "households_assigned": 1076,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "9": {
+        "start_day": 435,
+        "end_day": 467,
+        "type": "TypeB",
+        "households_assigned": 176,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "10": {
+        "start_day": 463,
+        "end_day": 495,
+        "type": "TypeB",
+        "households_assigned": 123,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "11": {
+        "start_day": 477,
+        "end_day": 523,
+        "type": "TypeB",
+        "households_assigned": 214,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "12": {
+        "start_day": 477,
+        "end_day": 509,
+        "type": "TypeB",
+        "households_assigned": 170,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "13": {
+        "start_day": 504,
+        "end_day": 551,
+        "type": "TypeA",
+        "households_assigned": 1077,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "14": {
+        "start_day": 531,
+        "end_day": 596,
+        "type": "TypeC",
+        "households_assigned": 224,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "15": {
+        "start_day": 547,
+        "end_day": 708,
+        "type": "TypeC",
+        "households_assigned": 17,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "16": {
+        "start_day": 561,
+        "end_day": 593,
+        "type": "TypeB",
+        "households_assigned": 188,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "17": {
+        "start_day": 575,
+        "end_day": 607,
+        "type": "TypeB",
+        "households_assigned": 202,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "18": {
+        "start_day": 587,
+        "end_day": 642,
+        "type": "TypeA",
+        "households_assigned": 1133,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "19": {
+        "start_day": 603,
+        "end_day": 635,
+        "type": "TypeB",
+        "households_assigned": 130,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "20": {
+        "start_day": 615,
+        "end_day": 685,
+        "type": "TypeC",
+        "households_assigned": 244,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "21": {
+        "start_day": 624,
+        "end_day": 656,
+        "type": "TypeB",
+        "households_assigned": 65,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "22": {
+        "start_day": 624,
+        "end_day": 656,
+        "type": "TypeB",
+        "households_assigned": 276,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "23": {
+        "start_day": 646,
+        "end_day": 684,
+        "type": "TypeB",
+        "households_assigned": 183,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "24": {
+        "start_day": 659,
+        "end_day": 719,
+        "type": "TypeB",
+        "households_assigned": 100,
+        "ends_after_last_transaction_day": true,
+        "fraction_of_window_observed": 0.869
+      },
+      "25": {
+        "start_day": 659,
+        "end_day": 691,
+        "type": "TypeB",
+        "households_assigned": 187,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "26": {
+        "start_day": 224,
+        "end_day": 264,
+        "type": "TypeA",
+        "households_assigned": 332,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "27": {
+        "start_day": 237,
+        "end_day": 300,
+        "type": "TypeC",
+        "households_assigned": 12,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "28": {
+        "start_day": 259,
+        "end_day": 320,
+        "type": "TypeB",
+        "households_assigned": 17,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "29": {
+        "start_day": 281,
+        "end_day": 334,
+        "type": "TypeB",
+        "households_assigned": 118,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      },
+      "30": {
+        "start_day": 323,
+        "end_day": 369,
+        "type": "TypeA",
+        "households_assigned": 361,
+        "ends_after_last_transaction_day": false,
+        "fraction_of_window_observed": 1.0
+      }
+    },
+    "campaign_table_rows": 7208,
+    "households_in_any_campaign": 1584,
+    "earliest_campaign_start_day": 224,
+    "redemption_rows": 2318,
+    "redemption_households": 434,
+    "redemptions_outside_campaign_window": 0,
+    "redemptions_by_household_not_assigned_to_that_campaign": 0
+  },
+  "demographic_selection_descriptive": {
+    "with_demographic_record": {
+      "households": 801,
+      "total_sales_median": 4676.43,
+      "total_sales_mean": 5615.13,
+      "baskets_median": 139,
+      "active_weeks_median": 73,
+      "share_in_campaign_table": 0.949,
+      "share_with_any_redemption": 0.388
+    },
+    "no_demographic_record": {
+      "households": 1699,
+      "total_sales_median": 1396.93,
+      "total_sales_mean": 2095.2,
+      "baskets_median": 52,
+      "active_weeks_median": 36,
+      "share_in_campaign_table": 0.485,
+      "share_with_any_redemption": 0.072
+    }
+  },
+  "household_activity": {
+    "households": 2500,
+    "active_weeks_min": 1,
+    "active_weeks_median": 50.0,
+    "active_weeks_max": 102,
+    "households_active_in_all_distinct_weeks": 1
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "run_timestamp_utc": "2026-11-22T18:39:37.468335+00:00",
+  "project_root": "D:\\promoliftX",
+  "source_directory": "D:\\promoliftX\\data\\raw",
+  "output_directory": "D:\\promoliftX\\data\\staged",
+  "schema_report_path": "D:\\promoliftX\\reports\\validation\\schema_validation_report.json",
+  "pyarrow_version": "26.0.1",
+  "block_size_bytes": 8388608,
+  "compression_requested": "zstd",
+  "overwrite_existing": true,
+  "files": [
+    {
+      "file_name": "transaction_data.csv",
+      "source_path": "D:\\promoliftX\\data\\raw\\dunnhumby_The-Complete-Journey\\dunnhumby_The-Complete-Journey\\dunnhumby_The-Complete-Journey CSV\\transaction_data.csv",
+      "output_path": "D:\\promoliftX\\data\\staged\\transaction_data.parquet",
+      "source_size_bytes": 141742346,
+      "staged_size_bytes": 18207043,
+      "source_row_count": 2595732,
+      "staged_row_count": 2595732,
+      "source_column_names": [
+        "household_key",
+        "BASKET_ID",
+        "DAY",
+        "PRODUCT_ID",
+        "QUANTITY",
+        "SALES_VALUE",
+        "STORE_ID",
+        "RETAIL_DISC",
+        "TRANS_TIME",
+        "WEEK_NO",
+        "COUPON_DISC",
+        "COUPON_MATCH_DISC"
+      ],
+      "staged_column_names": [
+        "household_key",
+        "BASKET_ID",
+        "DAY",
+        "PRODUCT_ID",
+        "QUANTITY",
+        "SALES_VALUE",
+        "STORE_ID",
+        "RETAIL_DISC",
+        "TRANS_TIME",
+        "WEEK_NO",
+        "COUPON_DISC",
+        "COUPON_MATCH_DISC"
+      ],
+      "schema_matches": true,
+      "compression_requested": "zstd",
+      "compression_observed": [
+        "ZSTD"
+      ],
+      "type_decisions": {
+        "household_key": {
+          "module_02_observed_dtype": "int64",
+          "parquet_dtype": "string",
+          "conversion_reason": "Stored as text to preserve the original identifier spelling, including possible leading zeros."
+        },
+        "BASKET_ID": {
+          "module_02_observed_dtype": "int64",
+          "parquet_dtype": "string",
+          "conversion_reason": "Stored as text to preserve the original identifier spelling, including possible leading zeros."
+        },
+        "DAY": {
+          "module_02_observed_dtype": "int64",
+          "parquet_dtype": "int64"
+        },
+        "PRODUCT_ID": {
+          "module_02_observed_dtype": "int64",
+          "parquet_dtype": "string",
+          "conversion_reason": "Stored as text to preserve the original identifier spelling, including possible leading zeros."
+        },
+        "QUANTITY": {
+          "module_02_observed_dtype": "int64",
+          "parquet_dtype": "int64"
+        },
+        "SALES_VALUE": {
+          "module_02_observed_dtype": "float64",
+          "parquet_dtype": "double"
+        },
+        "STORE_ID": {
+          "module_02_observed_dtype": "int64",
+          "parquet_dtype": "string",
+          "conversion_reason": "Stored as text to preserve the original identifier spelling, including possible leading zeros."
+        },
+        "RETAIL_DISC": {
+          "module_02_observed_dtype": "float64",
+          "parquet_dtype": "double"
+        },
+        "TRANS_TIME": {
+          "module_02_observed_dtype": "int64",
+          "parquet_dtype": "string",
+          "conversion_reason": "Stored as text to preserve the original four-digit time representation, including leading zeros (for example, 0946)."
+        },
+        "WEEK_NO": {
+          "module_02_observed_dtype": "int64",
+          "parquet_dtype": "int64"
+        },
+        "COUPON_DISC": {
+          "module_02_observed_dtype": "float64",
+          "parquet_dtype": "double"
+        },
+        "COUPON_MATCH_DISC": {
+          "module_02_observed_dtype": "float64",
+          "parquet_dtype": "double"
+        }
+      },
+      "conversion_status": "converted",
+      "processing_time_seconds": 14.162,
+      "errors": [],
+      "warnings": [
+        "household_key: Stored as text to preserve the original identifier spelling, including possible leading zeros.",
+        "BASKET_ID: Stored as text to preserve the original identifier spelling, including possible leading zeros.",
+        "PRODUCT_ID: Stored as text to preserve the original identifier spelling, including possible leading zeros.",
+        "STORE_ID: Stored as text to preserve the original identifier spelling, including possible leading zeros.",
+        "TRANS_TIME: Stored as text to preserve the original four-digit time representation, including leading zeros (for example, 0946)."
+      ]
+    },
+    {
+      "file_name": "product.csv",
+      "source_path": "D:\\promoliftX\\data\\raw\\dunnhumby_The-Complete-Journey\\dunnhumby_The-Complete-Journey\\dunnhumby_The-Complete-Journey CSV\\product.csv",
+      "output_path": "D:\\promoliftX\\data\\staged\\product.parquet",
+      "source_size_bytes": 6429896,
+      "staged_size_bytes": 1050784,
+      "source_row_count": 92353,
+      "staged_row_count": 92353,
+      "source_column_names": [
+        "PRODUCT_ID",
+        "MANUFACTURER",
+        "DEPARTMENT",
+        "BRAND",
+        "COMMODITY_DESC",
+        "SUB_COMMODITY_DESC",
+        "CURR_SIZE_OF_PRODUCT"
+      ],
+      "staged_column_names": [
+        "PRODUCT_ID",
+        "MANUFACTURER",
+        "DEPARTMENT",
+        "BRAND",
+        "COMMODITY_DESC",
+        "SUB_COMMODITY_DESC",
+        "CURR_SIZE_OF_PRODUCT"
+      ],
+      "schema_matches": true,
+      "compression_requested": "zstd",
+      "compression_observed": [
+        "ZSTD"
+      ],
+      "type_decisions": {
+        "PRODUCT_ID": {
+          "module_02_observed_dtype": "int64",
+          "parquet_dtype": "string",
+          "conversion_reason": "Stored as text to preserve the original identifier spelling, including possible leading zeros."
+        },
+        "MANUFACTURER": {
+          "module_02_observed_dtype": "int64",
+          "parquet_dtype": "int64"
+        },
+        "DEPARTMENT": {
+          "module_02_observed_dtype": "object",
+          "parquet_dtype": "string"
+        },
+        "BRAND": {
+          "module_02_observed_dtype": "object",
+          "parquet_dtype": "string"
+        },
+        "COMMODITY_DESC": {
+          "module_02_observed_dtype": "object",
+          "parquet_dtype": "string"
+        },
+        "SUB_COMMODITY_DESC": {
+          "module_02_observed_dtype": "object",
+          "parquet_dtype": "string"
+        },
+        "CURR_SIZE_OF_PRODUCT": {
+          "module_02_observed_dtype": "object",
+          "parquet_dtype": "string"
+        }
+      },
+      "conversion_status": "converted",
+      "processing_time_seconds": 0.57,
+      "errors": [],
+      "warnings": [
+        "PRODUCT_ID: Stored as text to preserve the original identifier spelling, including possible leading zeros."
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "file_name": "transaction_data.csv",
+      "message": "household_key: Stored as text to preserve the original identifier spelling, including possible leading zeros."
+    },
+    {
+      "file_name": "transaction_data.csv",
+      "message": "BASKET_ID: Stored as text to preserve the original identifier spelling, including possible leading zeros."
+    },
+    {
+      "file_name": "transaction_data.csv",
+      "message": "PRODUCT_ID: Stored as text to preserve the original identifier spelling, including possible leading zeros."
+    },
+    {
+      "file_name": "transaction_data.csv",
+      "message": "STORE_ID: Stored as text to preserve the original identifier spelling, including possible leading zeros."
+    },
+    {
+      "file_name": "transaction_data.csv",
+      "message": "TRANS_TIME: Stored as text to preserve the original four-digit time representation, including leading zeros (for example, 0946)."
+    },
+    {
+      "file_name": "product.csv",
+      "message": "PRODUCT_ID: Stored as text to preserve the original identifier spelling, including possible leading zeros."
+    }
+  ],
+  "raw_integrity_status": "passed",
+  "overall_status": "passed",
+  "source_validation_status": "passed",
+  "total_processing_time_seconds": 152.575
+}
