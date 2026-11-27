@@ -1,0 +1,25 @@
+# PromoLift X configuration. All paths are relative to the project root unless absolute.
+# Environment variables override: PROMOLIFTX_RAW_DIR, PROMOLIFTX_MODULE05_DIR, PROMOLIFTX_ANALYTICS_DIR,
+# PROMOLIFTX_STAGED_PROMOTIONS_DIR, PROMOLIFTX_MODELS_DIR, PROMOLIFTX_LOGS_DIR.
+
+[paths]
+raw_dir = ""                                   # folder with the 8 Dunnhumby CSVs; only needed to (re)stage promotion sources
+module05_dir = "data/processed/module05"       # folder containing the Module 05 production run(s)
+module05_run = ""                              # run folder name; empty = the single run present
+staged_promotions_dir = "data/staged/promotions"
+analytics_dir = "data/processed/analytics"
+models_dir = "models"
+logs_dir = "logs"
+
+[analysis]
+reference_day = 711          # last observed DAY; recency is measured from it (end of observation window, not "today")
+first_week = 1
+last_week = 102
+partial_weeks = [1, 102]     # week 1 covers days 1-5, week 102 covers days 706-711
+fuel_departments = ["KIOSK-GAS"]
+fuel_commodities = ["FUEL"]
+fuel_sub_commodity_contains = ["GASOLINE"]
+
+[staging]
+causal_top_products = 3000   # causal_data is aggregated to product-week for the top-N products by non-fuel sales
+causal_block_mb = 48
