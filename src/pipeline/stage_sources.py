@@ -2,8 +2,10 @@
 
 Outputs under ``data/staged/promotions/`` (existing staged files are never touched):
   campaign_desc, campaign_table, coupon, coupon_redempt, hh_demographic  - typed copies (no rows dropped)
-  causal_product_week - ``causal_data`` aggregated to (PRODUCT_ID, WEEK_NO) for the top-N products
-                        by non-fuel sales. Repeated source keys are COUNTED, never de-duplicated.
+  causal_product_week - ``causal_data`` aggregated to (PRODUCT_ID, WEEK_NO) COUNTS (store_rows, display_rows, mailer_rows)
+                        for the top-N products by non-fuel sales. The source lists only FEATURED product-store-weeks
+                        (verified: no record has display = 0 and mailer = 0), so a missing product-week means "not featured".
+                        Repeated source keys are COUNTED, never de-duplicated. The distinct store universe is recorded.
   staging_promotions_metadata.json - source hashes, row counts, selection rule, code version.
 
 CLI: python -m src.pipeline.stage_sources [--raw-dir <folder>]
@@ -80,9 +82,11 @@ def aggregate_causal(csv_path: Path, product_ids: set[str], block_mb: int = 48) 
     scanned = kept = 0
     display_codes: dict[str, int] = {}
     mailer_codes: dict[str, int] = {}
+    stores: set[str] = set()
     for batch in reader:
         t = pa.Table.from_batches([batch])
         scanned += t.num_rows
+        stores.update(pc.unique(t["STORE_ID"]).to_pylist())
         for col, store in (("display", display_codes), ("mailer", mailer_codes)):
             vc = pc.value_counts(t[col])
             for item in vc.to_pylist():
@@ -102,12 +106,11 @@ def aggregate_causal(csv_path: Path, product_ids: set[str], block_mb: int = 48) 
         raise PipelineError("no causal rows matched the selected products")
     agg = pd.concat(partials).groupby(["PRODUCT_ID", "WEEK_NO"], as_index=False).sum()
     agg["WEEK_NO"] = agg["WEEK_NO"].astype("int64")
-    agg["display_share"] = agg["display_rows"] / agg["store_rows"]
-    agg["mailer_share"] = agg["mailer_rows"] / agg["store_rows"]
     agg = agg.sort_values(["PRODUCT_ID", "WEEK_NO"]).reset_index(drop=True)
     if int(agg["store_rows"].sum()) != kept:
         raise PipelineError("causal aggregation lost rows (sum of store_rows != rows kept)")
-    return agg, {"rows_scanned": scanned, "rows_kept": kept, "display_code_counts": display_codes, "mailer_code_counts": mailer_codes}
+    return agg, {"rows_scanned": scanned, "rows_kept": kept, "distinct_stores": len(stores), "store_ids": sorted(stores),
+                 "display_code_counts": display_codes, "mailer_code_counts": mailer_codes}
 
 
 def stage_promotions(settings: Settings, force: bool = False) -> Path:

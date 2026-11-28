@@ -22,6 +22,8 @@ from src.settings import DEFAULT_CONFIG, Settings, load_settings
 
 CAMPAIGN_WINDOWS = {1: (150, 200), 2: (210, 260), 3: (300, 350), 4: (400, 450), 5: (500, 550), 6: (600, 650)}
 DISCOUNTS = np.array([0.0, 0.1, 0.2, 0.3])
+COVERED_STORES = 12
+COVERED_STORE_IDS = [f"s{i}" for i in range(1, COVERED_STORES + 1)]
 
 
 @dataclass
@@ -112,15 +114,14 @@ def make_world(n_hh: int = 120, seed: int = 7, uplift: float = 1.4, n_weeks: int
     fact.insert(2, "household_dim_key", np.where(fact["household_key"].isin(hh[:n_demo]), fact["household_key"], "__UNKNOWN__"))
     fact.insert(0, "source_row_id", [f"txn_srcrow_{i:010d}" for i in range(1, len(fact) + 1)])
     coupon = pd.DataFrame([{"COUPON_UPC": f"U{c}", "PRODUCT_ID": prod_ids[c], "CAMPAIGN": c} for c in CAMPAIGN_WINDOWS])
-    cpw = []
+    cpw = []          # like the real source: only FEATURED product-weeks have records
     for p in prod_ids:
         for w in weeks:
             d = disc_pw[p][w - 1]
-            n = int(rng.integers(5, 12))
-            disp = int(rng.binomial(n, 0.7 if d > 0 else 0.1))
-            mail = int(rng.binomial(n, 0.5 if d > 0 else 0.1))
-            cpw.append((p, int(w), n, disp, mail, disp / n, mail / n))
-    causal = pd.DataFrame(cpw, columns=["PRODUCT_ID", "WEEK_NO", "store_rows", "display_rows", "mailer_rows", "display_share", "mailer_share"])
+            if d > 0 or rng.random() < 0.1:
+                n = int(rng.integers(3, COVERED_STORES + 1))
+                cpw.append((p, int(w), n, int(rng.binomial(n, 0.7 if d > 0 else 0.3)), int(rng.binomial(n, 0.5 if d > 0 else 0.3))))
+    causal = pd.DataFrame(cpw, columns=["PRODUCT_ID", "WEEK_NO", "store_rows", "display_rows", "mailer_rows"])
     return World(fact, dp, dim_household, cd, pd.DataFrame(ct_rows), coupon, pd.DataFrame(redemptions), hh_demo, causal, churn_week)
 
 
@@ -158,6 +159,8 @@ def write_staged(world: World, staged: Path) -> None:
     for name, df in tables.items():
         df.to_parquet(staged / f"{name}.parquet", index=False)
         meta["tables"][name] = {"rows": int(len(df))}
+        if name == "causal_product_week":
+            meta["tables"][name].update(distinct_stores=COVERED_STORES, store_ids=COVERED_STORE_IDS)
     (staged / "staging_promotions_metadata.json").write_text(json.dumps(meta), encoding="utf-8")
 
 

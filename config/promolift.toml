@@ -46,8 +46,8 @@ bootstrap = 400
 min_group = 30                   # minimum households per treated / control group to report an estimate
 min_pre_baskets = 1              # eligibility: household had >= this many baskets in the pre-window
 top_products_panel = 300         # products (by non-fuel sales, with promo calendar data) in the product-week panel
-panel_first_week = 2             # exclude partial weeks 1 and 102
+panel_first_week = 9             # causal_data (promo calendar) covers weeks 9-101 only
 panel_last_week = 101
 min_weeks_with_sales = 30        # per-product elasticity requires this many weeks with sales
 min_price_cv = 0.05              # ... and at least this coefficient of variation in price
-promo_threshold = 0.5            # display/mailer share >= this = "promoted week"; <= 1 - this = "base week" (descriptive comparison)
+promo_threshold = 0.25           # feature share of stores >= this = "widely featured" week (descriptive comparison)
