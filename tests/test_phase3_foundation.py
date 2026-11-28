@@ -123,8 +123,9 @@ def test_causal_aggregation_counts_repeated_keys_and_filters_products(tmp_path):
     assert stats["rows_scanned"] == 6 and stats["rows_kept"] == 5
     assert a.loc[("1", 10), "store_rows"] == 3                       # repeated (product, store, week) key counted, not de-duplicated
     assert a.loc[("1", 10), "display_rows"] == 1 and a.loc[("1", 10), "mailer_rows"] == 2
-    assert a.loc[("1", 10), "mailer_share"] == pytest.approx(2 / 3) and a["store_rows"].sum() == 5
-    assert ("9", 10) not in a.index
+    assert a["store_rows"].sum() == 5 and ("9", 10) not in a.index
+    assert "display_share" not in agg.columns and "mailer_share" not in agg.columns          # shares are computed later against the store universe
+    assert stats["distinct_stores"] == 2 and stats["store_ids"] == ["100", "101"]            # store universe recorded from ALL scanned rows
 
 
 # ---------------- pipeline integration ----------------
