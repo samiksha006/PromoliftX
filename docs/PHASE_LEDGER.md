@@ -7,7 +7,7 @@
 | 3 Data foundation | Complete | Staging, marts, quality, pipeline runner | 15 tests; real run: 26 PASS / 14 INFO / 0 FAIL |
 | 4 Customer intelligence | Complete | RFM, segmentation (3 algorithms + DBSCAN diagnostic), stability/sensitivity, inactivity states, CLV, cohorts | 13 tests incl. ground truth |
 | 5 Promotion intelligence | Complete | Campaign tables, observational DiD with diagnostics, price/promo associations | 16 tests; two methodology corrections found and fixed |
-| 6 ML & recommendations | Pending | | |
+| 6 ML & recommendations | Complete | Inactivity risk, campaign response, recommenders, market basket, forecasting | 15 tests; leakage guards; honest baselines |
 | 7 Optimisation & simulation | Pending | | |
 | 8 Streamlit application | Pending | | |
 | 9 Integration & testing | Pending | | |
@@ -41,3 +41,15 @@ Each phase entry below records objectives, files, decisions, tests, results, lim
 - **Corrections found during validation:** (a) panel built only from calendar rows had no unpromoted weeks - replaced with the full product x week grid after verifying the calendar semantics (pooled price association moved from -1.68 to -0.94); (b) shares used featured records as denominator - now featured stores / 115 covered stores; (c) rank-deficient per-product designs - controls are dropped until full rank (warnings are errors in tests); (d) a weak single-seed test replaced by a coverage test.
 - **Real-data results:** 25 of 30 campaigns estimable (5 skipped: <30 households in a group). Treated households spent far more before campaigns (SMD 0.4-1.2) => assignment is strongly non-random. Median relative DiD "lift" ~0.1%; most intervals include zero; 8 of 25 campaigns show pre-trend concerns; ~90% of controls were exposed to overlapping campaigns, so restricted sensitivity analyses are mostly unavailable. **No reliable evidence of a campaign effect can be claimed from this design.** Associations: display rate ratio ~3.4, mailer ~2.2, pooled price association -0.94 (per-product median -1.1; 157 of 266 FDR-significant) - strong but endogenous (retailer chooses what to feature/discount).
 - **Limitations:** observational; assignment mechanism unknown; exposure (mailer received) unobserved; household sample; top-300 product panel.
+
+## Phase 6 — Machine learning & recommendations (complete)
+- **Files:** `src/ml/{metrics,inactivity,campaign_response,recommend,forecast}.py`, `src/pipeline/stages/ml.py`, `tests/test_phase6_ml.py`, `[ml]` config. Models + model cards are saved inside each run folder (`models/*.joblib`, `*_card.json`).
+- **Validation design:** temporal, purged splits (inactivity: train cutoffs <= 59, validation 67-71, test 79-93, horizon 8); campaign response: training campaigns must end before the validation start, only fully observed campaigns; recommender chosen on a validation window (history <= 70, truth 71-80) and reported on a test window (history <= 80, truth 81-101); household-disjoint sensitivity checks; hyperparameters on validation PR-AUC only; thresholds from validation F1; calibration; permutation importance (predictive, not causal).
+- **Real-data test results:**
+  - *Inactivity risk (operational, 8-week gap):* hist-GB ROC-AUC 0.897, PR-AUC 0.456 (base rate 0.091) vs recency rule 0.829/0.365 and state table 0.882/0.394; ECE 0.004. Improvement over the empirical state table is modest.
+  - *Campaign response (assigned households):* logistic ROC-AUC 0.793, PR-AUC 0.423 (base 0.138) vs prior-redemption rule 0.767/0.369, campaign-type rate 0.596/0.173. Only 99 training positives; household-disjoint check ~0.75 ROC-AUC. Dominant feature: prior redemptions.
+  - *Recommendations (novel commodities, test window):* item-item co-occurrence recall@5 0.126 / NDCG@5 0.306 vs popularity 0.125 / 0.297 -> personalisation adds little at commodity level; popularity-normalised variant 0.006 (negative result, retained). Repeat-purchase recall is best with own purchase frequency.
+  - *Forecast (rolling-origin, 15 origins):* the 8-week mean wins (MAE 4,887, MAPE 5.95%, MASE 0.96); ETS and naive are worse -> demand is level noise, no exploitable trend; no seasonality is claimed (no calendar).
+  - *Market basket:* 8,936 commodity pairs (>= 300 baskets, lift >= 1.2).
+- **Bugs found and fixed during validation:** Brier computed on non-probability ranking scores (now NaN with a flag); ETS prediction intervals need an indexed series; recommender returned masked/owned items when fewer than K eligible candidates existed (valid mask added); K larger than catalogue; weak shuffle test (replaced by a mean over 10 shuffles); a wrong hand-computed test expectation.
+- **Limitations:** no business-impact claim; recommendations are predictions of co-purchase, not outcomes; forecasts conditional on the observed window.

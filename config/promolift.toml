@@ -51,3 +51,32 @@ panel_last_week = 101
 min_weeks_with_sales = 30        # per-product elasticity requires this many weeks with sales
 min_price_cv = 0.05              # ... and at least this coefficient of variation in price
 promo_threshold = 0.25           # feature share of stores >= this = "widely featured" week (descriptive comparison)
+
+[ml]
+seed = 42
+horizon_weeks = 8                 # inactivity label: no purchase in the next N weeks (OPERATIONAL definition, not churn)
+trailing_active_weeks = 26        # population: households with a purchase in the last N weeks at the cutoff
+train_cutoffs = [27, 31, 35, 39, 43, 47, 51, 55, 59]   # snapshot weeks; features use weeks <= cutoff only
+val_cutoffs = [67, 71]            # >= max(train)+horizon so label windows never overlap training labels
+test_cutoffs = [79, 83, 87, 91, 93]  # >= max(val)+horizon; cutoff+horizon <= 101 (last full week)
+lr_c_grid = [0.01, 0.1, 1.0, 10.0]
+hgb_grid = [[3, 0.05], [3, 0.10], [5, 0.05], [5, 0.10]]   # [max_depth, learning_rate]
+hgb_max_iter = 150
+permutation_repeats = 10
+calibration_bins = 10
+campaign_history_days = 182       # campaign-response features use this many days before the campaign start
+campaign_val_start_day = 412      # campaigns starting here or later (and ending before test start) = validation
+campaign_test_start_day = 575     # campaigns starting here or later = test; training campaigns must END before val start
+rec_val_cutoff_week = 70          # recommender SELECTION window: history <= 70, truth = weeks 71-80
+rec_val_end_week = 80
+rec_cutoff_week = 80              # TEST window: history <= 80, truth = weeks 81-101 (never used for selection)
+rec_eval_end_week = 101
+rec_k = [5, 10]
+rec_min_item_households = 20      # never recommend commodities bought by fewer households than this
+rec_final_k = 5
+basket_min_pair_baskets = 300     # market basket: minimum baskets containing both commodities
+basket_min_lift = 1.2
+forecast_initial_weeks = 52       # rolling-origin evaluation
+forecast_horizon = 4
+forecast_step = 3
+forecast_future_weeks = 8
