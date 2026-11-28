@@ -80,3 +80,19 @@ forecast_initial_weeks = 52       # rolling-origin evaluation
 forecast_horizon = 4
 forecast_step = 3
 forecast_future_weeks = 8
+
+[optimization]
+# EVERY value below except the data-derived inputs is an ILLUSTRATIVE ASSUMPTION. The dataset has no product costs, margins or promotion
+# costs. Change them in the app; outputs are labelled "Simulated (assumption-based)".
+margin = 0.25                    # gross margin as a share of regular price (ASSUMPTION)
+contact_cost_per_offer = 0.02    # fixed cost per household offer, currency units (ASSUMPTION)
+promo_weeks = 4
+budget_share_of_baseline = 0.02  # budget = share x baseline spend of all eligible households during the promotion (ASSUMPTION)
+discount_levels = [0.05, 0.10, 0.15, 0.20, 0.30]
+max_commodities = 10
+max_share_per_segment = 1.0
+min_commodity_spend_share = 0.002   # eligibility: commodity must be >= this share of observed non-fuel spend
+elasticity_shrinkage_k = 5          # commodity elasticity = w*median + (1-w)*pooled, w = n/(n+k)
+elasticity_multiplier = 1.0         # scenario lever on the estimated elasticities
+objective = "incremental_profit"    # or "incremental_revenue"
+baseline_trailing_weeks = 26

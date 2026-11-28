@@ -78,8 +78,11 @@ def run(ctx: RunContext, state: dict, settings: Settings) -> None:
     panel = A.build_panel(lines, causal, cfg, covered)
     ctx.save_table("promotions/product_week_panel", panel)
     ctx.save_table("promotions/promo_models", A.promo_models(panel))
-    ctx.save_table("promotions/elasticity_pooled", A.elasticity_pooled(panel))
-    ctx.save_table("promotions/elasticity_by_product", A.elasticity_by_product(panel, cfg))
+    pooled = A.elasticity_pooled(panel)
+    by_product = A.elasticity_by_product(panel, cfg)
+    ctx.save_table("promotions/elasticity_pooled", pooled)
+    ctx.save_table("promotions/elasticity_by_product", by_product)
+    state["elasticity_pooled"], state["elasticity_by_product"] = pooled, by_product
     ctx.save_table("promotions/price_response_curve", A.price_response_curve(panel, int(cfg["bootstrap"]) // 2, int(cfg["seed"])))
     ctx.save_table("promotions/product_promo_comparison", A.product_promo_comparison(panel, cfg))
     ctx.save_table("promotions/commodity_promo_summary", A.commodity_promo_summary(marts["marts/commodity"], panel, cfg))

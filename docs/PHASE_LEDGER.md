@@ -8,7 +8,7 @@
 | 4 Customer intelligence | Complete | RFM, segmentation (3 algorithms + DBSCAN diagnostic), stability/sensitivity, inactivity states, CLV, cohorts | 13 tests incl. ground truth |
 | 5 Promotion intelligence | Complete | Campaign tables, observational DiD with diagnostics, price/promo associations | 16 tests; two methodology corrections found and fixed |
 | 6 ML & recommendations | Complete | Inactivity risk, campaign response, recommenders, market basket, forecasting | 15 tests; leakage guards; honest baselines |
-| 7 Optimisation & simulation | Pending | | |
+| 7 Optimisation & simulation | Complete | MILP scenario optimiser, simulator, sensitivity, break-even | 11 tests incl. brute-force/knapsack equivalence |
 | 8 Streamlit application | Pending | | |
 | 9 Integration & testing | Pending | | |
 | 10 Documentation & delivery | Pending | | |
@@ -53,3 +53,10 @@ Each phase entry below records objectives, files, decisions, tests, results, lim
   - *Market basket:* 8,936 commodity pairs (>= 300 baskets, lift >= 1.2).
 - **Bugs found and fixed during validation:** Brier computed on non-probability ranking scores (now NaN with a flag); ETS prediction intervals need an indexed series; recommender returned masked/owned items when fewer than K eligible candidates existed (valid mask added); K larger than catalogue; weak shuffle test (replaced by a mean over 10 shuffles); a wrong hand-computed test expectation.
 - **Limitations:** no business-impact claim; recommendations are predictions of co-purchase, not outcomes; forecasts conditional on the observed window.
+
+## Phase 7 — Promotion optimisation & simulation (complete)
+- **Files:** `src/optimization/model.py`, `src/pipeline/stages/optimization.py`, `tests/test_phase7_optimization.py`, `[optimization]` config.
+- **Model:** decision z[segment, commodity, discount] = share of a segment offered a discount on a commodity; MILP (`scipy.optimize.milp`/HiGHS) with budget, <= K promoted commodities (binary), per-segment reach cap, one discount per (segment, commodity). Objectives: incremental profit (assumption-based) or incremental revenue (estimated). Response = (1-d)^elasticity with commodity elasticities from Phase 5 (shrunk toward the pooled estimate, clipped <= 0); margin, contact cost, budget and promotion length are **assumptions** (no cost/margin data exist) and the margin has no default inside the model code.
+- **Validation:** equals brute force when the budget is slack; equals the analytic fractional-knapsack value for a single discount level; satisfies every constraint under a binding budget; monotone sensitivities; break-even formula verified numerically; plan re-evaluates to the objective.
+- **Real-data finding:** with the estimated price associations (~ -0.9 to -1.9) no discount pays for itself at any plausible margin (a 10% discount needs an elasticity below -4.85 at a 25% margin). The default plan is therefore EMPTY - reported as a finding, not hidden. Promotions become profitable only in scenarios that assume much stronger response (e.g. 3x) or margins >= 40%; the app exposes these levers and the break-even table.
+- **Not modelled:** halo/cannibalisation, stockpiling, traffic effects, competitor response, existing discounts in baselines; elasticities are associations. Runtime: 20-scenario grid in ~1.3 s.

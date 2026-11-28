@@ -49,3 +49,5 @@ def run(ctx: RunContext, state: dict, settings: Settings) -> None:
                                     "annual_discount_rate": float(cfg["clv_discount_rate_annual"]), "inactivity_weeks": H,
                                     "margin": None, "basis": "revenue (no margin data); hazard from observed state-based inactivity rates"}
     state["segments"] = seg["assignments"]
+    state["segment_profiles"] = seg["profiles"]
+    state["clv"] = cl
