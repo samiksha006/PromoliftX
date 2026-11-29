@@ -60,7 +60,7 @@ def build_quality_report(lines: pd.DataFrame, marts: dict[str, pd.DataFrame], ru
 
     # -- reconciliation to exact decimal sums -------------------------------
     exact_sales = float(exact_decimal_sum(run_dir, "SALES_VALUE"))
-    for key in ("marts/basket", "marts/household", "marts/weekly", "marts/product", "marts/commodity", "marts/department", "marts/manufacturer", "marts/household_week"):
+    for key in ("marts/basket", "marts/household", "marts/weekly", "marts/product", "marts/commodity", "marts/department", "marts/manufacturer", "marts/household_week", "marts/commodity_week"):
         col = "monetary" if key == "marts/household" else "sales"
         s = float(marts[key][col].sum())
         rows.append(_row(f"reconcile_sales_{key.split('/')[1]}", "reconciliation", f"sum of sales in {key} equals exact fact total", "PASS" if abs(s - exact_sales) <= TOL else "FAIL",

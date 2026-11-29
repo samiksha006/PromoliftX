@@ -9,7 +9,7 @@
 | 5 Promotion intelligence | Complete | Campaign tables, observational DiD with diagnostics, price/promo associations | 16 tests; two methodology corrections found and fixed |
 | 6 ML & recommendations | Complete | Inactivity risk, campaign response, recommenders, market basket, forecasting | 15 tests; leakage guards; honest baselines |
 | 7 Optimisation & simulation | Complete | MILP scenario optimiser, simulator, sensitivity, break-even | 11 tests incl. brute-force/knapsack equivalence |
-| 8 Streamlit application | Pending | | |
+| 8 Streamlit application | Complete | 9 pages, shared UI layer, run store service | 25 AppTest tests; real server boot verified |
 | 9 Integration & testing | Pending | | |
 | 10 Documentation & delivery | Pending | | |
 
@@ -60,3 +60,11 @@ Each phase entry below records objectives, files, decisions, tests, results, lim
 - **Validation:** equals brute force when the budget is slack; equals the analytic fractional-knapsack value for a single discount level; satisfies every constraint under a binding budget; monotone sensitivities; break-even formula verified numerically; plan re-evaluates to the objective.
 - **Real-data finding:** with the estimated price associations (~ -0.9 to -1.9) no discount pays for itself at any plausible margin (a 10% discount needs an elasticity below -4.85 at a 25% margin). The default plan is therefore EMPTY - reported as a finding, not hidden. Promotions become profitable only in scenarios that assume much stronger response (e.g. 3x) or margins >= 40%; the app exposes these levers and the break-even table.
 - **Not modelled:** halo/cannibalisation, stockpiling, traffic effects, competitor response, existing discounts in baselines; elasticities are associations. Runtime: 20-scenario grid in ~1.3 s.
+
+## Phase 8 — Streamlit application (complete)
+- **Files:** `app/main.py` (st.navigation), `app/ui.py`, `app/views/{executive,sales,customers,promotions,products,predictive,simulator,monitoring,about}.py`, `src/app_services/store.py`, `.streamlit/config.toml`, new mart `marts/commodity_week`, `tests/test_phase8_app.py`.
+- **Design:** the app only reads immutable published runs (never recomputes analytics), except the Simulator which calls the pure optimiser live. Every page shows evidence badges (Observed / Estimated / Predicted / Simulated / Assumption), run provenance, downloadable tables, and clear empty/error states. No literal KPI values; guarded by a static test.
+- **Functional controls (all verified to change results):** week-range/department/commodity/fuel filters (Sales, Products), campaign-type and segment filters (Promotions), household lookup, high-risk threshold, decision-threshold slider recomputing precision/recall/confusion from held-out predictions, simulator margin/cost/budget/discount/response/objective/targeting controls, scenario saving and comparison, break-even calculator.
+- **Defects found by smoke tests and fixed:** `height=None` unsupported in Streamlit 1.67; column collisions (`sales_x/y`); wrong column name on the scores table; `melt` value_name collision in the sensitivity tab.
+- **Verification:** all 9 pages + navigation entry point load on real and synthetic runs without exception; real Streamlit server boots headless (health endpoint 200 in ~2 s). Missing run / missing table / missing external evidence are handled with messages, not crashes.
+- **Not produced:** UI screenshots (no browser in the build sandbox) - see docs for how to capture them on Windows.

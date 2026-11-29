@@ -165,6 +165,14 @@ def manufacturer_mart(lines: pd.DataFrame) -> pd.DataFrame:
     return _entity_mart(lines, ["MANUFACTURER"])
 
 
+def commodity_week_mart(lines: pd.DataFrame) -> pd.DataFrame:
+    """Sales, quantity and baskets per department x commodity x week (drives the app's department/commodity/week filters)."""
+    g = lines.groupby(["DEPARTMENT", "COMMODITY_DESC", "WEEK_NO"], observed=True)
+    out = g.agg(sales=("SALES_VALUE", "sum"), quantity=("QUANTITY", "sum"), baskets=("BASKET_ID", "nunique"), lines=("PRODUCT_ID", "size"),
+                is_fuel=("is_fuel", "max")).reset_index()
+    return out.sort_values(["DEPARTMENT", "COMMODITY_DESC", "WEEK_NO"]).reset_index(drop=True)
+
+
 def build_all_marts(lines: pd.DataFrame, demographic_households: set[str], settings_cfg: Mapping[str, Any]) -> dict[str, pd.DataFrame]:
     a = settings_cfg["analysis"]
     baskets = basket_mart(lines)
@@ -177,6 +185,7 @@ def build_all_marts(lines: pd.DataFrame, demographic_households: set[str], setti
         "marts/weekly": weekly_mart(baskets, lines, a["first_week"], a["last_week"], a["partial_weeks"]),
         "marts/product": product_mart(lines),
         "marts/commodity": commodity_mart(lines),
+        "marts/commodity_week": commodity_week_mart(lines),
         "marts/department": department_mart(lines),
         "marts/manufacturer": manufacturer_mart(lines),
     }

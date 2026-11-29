@@ -12,7 +12,7 @@ FIXTURE_ALLOWLIST = {"tests/test_module05_addendum.py"}
 
 def _hits():
     found = []
-    for folder, globs in (("src", ("*.py",)), ("tests", ("*.py",)), ("scripts", ("*.py",)), ("sql", ("*.sql",))):
+    for folder, globs in (("src", ("*.py",)), ("app", ("*.py",)), ("tests", ("*.py",)), ("scripts", ("*.py",)), ("sql", ("*.sql",))):
         for g in globs:
             for p in (ROOT / folder).rglob(g):
                 if p.resolve() == SELF or "__pycache__" in p.parts or p.relative_to(ROOT).as_posix() in FIXTURE_ALLOWLIST:

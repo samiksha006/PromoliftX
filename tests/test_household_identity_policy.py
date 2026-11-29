@@ -15,7 +15,7 @@ ALLOWED_DIRS = (ROOT / "src" / "data" / "module05",)
 
 def _violations() -> list[str]:
     found = []
-    targets = list((ROOT / "src").rglob("*.py")) + list((ROOT / "sql" / "analytical").rglob("*.sql"))
+    targets = list((ROOT / "src").rglob("*.py")) + list((ROOT / "app").rglob("*.py")) + list((ROOT / "sql" / "analytical").rglob("*.sql"))
     for path in targets:
         if any(d in path.parents for d in ALLOWED_DIRS):
             continue
