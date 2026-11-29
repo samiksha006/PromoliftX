@@ -5,11 +5,9 @@ Anomalies are *documented, not removed*. A FAIL aborts the pipeline run (nothing
 
 from __future__ import annotations
 
-from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 import pandas as pd
 
 from src.analytics.loaders import exact_decimal_sum

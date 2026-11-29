@@ -23,7 +23,6 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.csv as pacsv
-import pyarrow.parquet as pq
 
 from src.analytics.loaders import load_dim_product, load_fact
 from src.analytics.marts import fuel_mask

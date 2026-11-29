@@ -10,7 +10,7 @@
 | 6 ML & recommendations | Complete | Inactivity risk, campaign response, recommenders, market basket, forecasting | 15 tests; leakage guards; honest baselines |
 | 7 Optimisation & simulation | Complete | MILP scenario optimiser, simulator, sensitivity, break-even | 11 tests incl. brute-force/knapsack equivalence |
 | 8 Streamlit application | Complete | 9 pages, shared UI layer, run store service | 25 AppTest tests; real server boot verified |
-| 9 Integration & testing | Pending | | |
+| 9 Integration & testing | Complete | Reproducibility, contracts, hygiene, Windows static audit, performance | see Phase 9 entry |
 | 10 Documentation & delivery | Pending | | |
 
 Each phase entry below records objectives, files, decisions, tests, results, limitations.
@@ -68,3 +68,10 @@ Each phase entry below records objectives, files, decisions, tests, results, lim
 - **Defects found by smoke tests and fixed:** `height=None` unsupported in Streamlit 1.67; column collisions (`sales_x/y`); wrong column name on the scores table; `melt` value_name collision in the sensitivity tab.
 - **Verification:** all 9 pages + navigation entry point load on real and synthetic runs without exception; real Streamlit server boots headless (health endpoint 200 in ~2 s). Missing run / missing table / missing external evidence are handled with messages, not crashes.
 - **Not produced:** UI screenshots (no browser in the build sandbox) - see docs for how to capture them on Windows.
+
+## Phase 9 — Integration, testing & reliability (complete)
+- **Files:** `tests/test_phase9_integration.py`, `tests/test_code_hygiene.py`, `scripts/verify_reproducibility.py`, `scripts/measure_performance.py`, `reports/validation/phase9_real_reproducibility.json`, `reports/validation/phase9_performance.json`.
+- **Integration checks:** two full pipeline runs are identical table by table (synthetic: all tables; **real data: 62 of 62 tables identical**, same parameters and inputs); models give identical predictions; every recorded output exists and matches its SHA-256 and nothing unrecorded exists; cross-stage consistency (segments cover every household once; ML labels equal promotion tables; optimisation inputs equal segment sizes; weekly sales reconcile to the source); household identity never collapses in any output; every table requested by any UI page exists in a published run; installed library versions equal the pinned requirements.
+- **Code-quality audit:** found and fixed unused imports in 12 files, a duplicated hash helper and a name clash in new code; added enforcement tests (unused imports, duplicate names, explicit UTF-8, no bare except, module docstrings, no Unix-only modules). Legacy Modules 01-05 were deliberately not modified; their known technical debt (duplicate helpers such as `_sha256`, broad `except Exception` blocks) is documented in `docs/DATA_LIMITATIONS.md` and the project status.
+- **Windows compatibility (static; not executed on Windows):** pathlib throughout, explicit UTF-8, no Unix-only modules, no external executables, longest path 126 of 260 characters.
+- **Performance (Linux sandbox, 1 CPU / 3 GB):** pipeline 78 s end to end, peak RSS ~2.5 GB; page loads 0.1-0.5 s (simulator first load 4.4 s); optimiser solve 0.14 s, 20-scenario grid 2.1 s; published run 14.2 MB.

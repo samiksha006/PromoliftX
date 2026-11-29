@@ -1,0 +1,11 @@
+{
+  "run_a": "20261129T031736Z-1f2adb98",
+  "run_b": "20261129T142559Z-1f2adb98",
+  "tables_compared": 62,
+  "identical": 62,
+  "different": [],
+  "same_params_hash": true,
+  "same_code_hash": false,
+  "same_inputs": true,
+  "status": "REPRODUCIBLE"
+}

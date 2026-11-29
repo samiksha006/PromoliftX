@@ -1,5 +1,4 @@
 import sys
-from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -7,7 +6,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import numpy as np
 import pandas as pd
 import plotly.express as px
-import plotly.graph_objects as go
 import streamlit as st
 
 from app import ui
@@ -39,7 +37,7 @@ def solve(run_path: str, p: tuple):
 
 
 @st.cache_data(show_spinner="Running sensitivity analysis…")
-def sensitivity(run_path: str, p: tuple):
+def sensitivity_tables(run_path: str, p: tuple):
     res, a = solve(run_path, p)
     inp = O.Inputs(ui._read(run_path, "optimization/inputs_segments", None), ui._read(run_path, "optimization/inputs_segment_commodity_spend", None), ui._read(run_path, "optimization/inputs_elasticity", None))
     tor = O.tornado(inp, a, {"margin": (max(0.05, a.margin - 0.10), min(0.9, a.margin + 0.10)), "elasticity_multiplier": (max(0.1, a.elasticity_multiplier * 0.5), a.elasticity_multiplier * 1.5),
@@ -146,7 +144,7 @@ with tabs[2]:
 
 with tabs[3]:
     ui.badges("Simulated")
-    tor, grid = sensitivity(run_path, params)
+    tor, grid = sensitivity_tables(run_path, params)
     st.subheader("One-at-a-time sensitivity of the optimised objective")
     long = tor.melt(id_vars=["parameter", "base_objective"], value_vars=["objective_at_low", "objective_at_high"], var_name="case", value_name="objective_value")
     fig = px.bar(long, x="objective_value", y="parameter", color="case", barmode="group", orientation="h", labels={"objective_value": f"Optimised {objective.replace('_', ' ')} ($)", "parameter": ""})

@@ -17,13 +17,13 @@ CLI:  python -m src.evidence_registry [--root <path>] [--verify-hashes]
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from src.common.io import sha256_file
 from src.config import PROJECT_ROOT
 
 ENV_VAR = "PROMOLIFTX_EVIDENCE_PROJECT_ROOT"
@@ -71,14 +71,6 @@ def read_manifest(path: Path) -> list[tuple[str, int, str, str]]:
     return rows
 
 
-def _sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(4 * 1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
 def resolve_root(root: str | Path | None = None) -> Path | None:
     value = root if root is not None else os.environ.get(ENV_VAR)
     return Path(value) if value else None
@@ -118,7 +110,7 @@ def check_module04_evidence(root: str | Path | None = None, *, manifest_path: Pa
             if len(examples) < MAX_EXAMPLES:
                 examples.append(f"size differs: {rel}")
             continue
-        if verify_hashes and _sha256(p) != digest:
+        if verify_hashes and sha256_file(p) != digest:
             hash_bad += 1
             bucket["changed"] += 1
             if len(examples) < MAX_EXAMPLES:
