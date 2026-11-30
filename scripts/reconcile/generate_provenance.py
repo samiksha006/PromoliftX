@@ -25,7 +25,8 @@ OUTPUT = "docs/provenance/FILE_PROVENANCE.md"
 # inherited files edited in the canonical build -> reason
 DECLARED_EDITS = {
     "README.md": "Base = promolift overlay version (which replaced the promoliftX README); later fully rewritten for the final application",
-    ".gitignore": "Added /outputs/, bulk-evidence paths and Streamlit secrets",
+    ".gitignore": "Added /outputs/, bulk-evidence paths, Streamlit secrets and local-checkpoint ignores",
+    "tests/test_household_identity_policy.py": "Inherited from the addendum; scan extended to cover app/ (Phase 8)",
 }
 
 

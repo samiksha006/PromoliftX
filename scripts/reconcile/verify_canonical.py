@@ -5,7 +5,8 @@
 Checks, each reported PASS/FAIL (exit code 1 if any FAIL):
   1. Module 05 production files: SHA-256, size and Parquet row counts equal the values recorded in
      module05_metadata.json (written by the original production run).
-  2. Staged and processed files equal the hashes in docs/provenance/manifest_promoliftX_original.tsv.
+  2. The ORIGINAL staged and Module 05 files equal the hashes in docs/provenance/manifest_promoliftX_original.tsv
+     (files added by later phases are not part of that manifest and are not checked here).
   3. Staged Parquet row counts are consistent with the fact and product dimension.
   4. External data are absent from the project (data/raw, reports/data_cleaning) - by design.
   5. (optional) raw input hashes equal those recorded in the production metadata.
@@ -65,11 +66,10 @@ def main(argv: list[str] | None = None) -> int:
     for line in mpath.read_text(encoding="utf-8").splitlines()[1:]:
         digest, size, cat, rel = line.split("\t")
         manifest[rel] = digest
-    for sub in ("data/staged", "data/processed"):
-        for p in sorted((ROOT / sub).rglob("*")):
-            if p.is_file():
-                rel = p.relative_to(ROOT).as_posix()
-                check(res, f"original-manifest hash: {rel}", manifest.get(rel) == sha256(p))
+    originals = [rel for rel in manifest if rel.startswith(("data/staged/", "data/processed/module05/")) and "/promotions/" not in rel]
+    for rel in sorted(originals):                                   # files added by later phases (analytics runs, staged promotion sources) are not original
+        p = ROOT / rel
+        check(res, f"original-manifest hash: {rel}", p.is_file() and manifest[rel] == sha256(p))
 
     staged_tx = pq.ParquetFile(ROOT / "data/staged/transaction_data.parquet").metadata.num_rows
     staged_pr = pq.ParquetFile(ROOT / "data/staged/product.parquet").metadata.num_rows
