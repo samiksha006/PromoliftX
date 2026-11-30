@@ -24,7 +24,7 @@ SKIP_DIRS = {".venv", "__pycache__", ".pytest_cache", ".git"}
 OUTPUT = "docs/provenance/FILE_PROVENANCE.md"
 # inherited files edited in the canonical build -> reason
 DECLARED_EDITS = {
-    "README.md": "Base = promolift overlay version (which replaced the promoliftX README); then added a status banner and removed a hardcoded absolute path from the Module 05 run command",
+    "README.md": "Base = promolift overlay version (which replaced the promoliftX README); later fully rewritten for the final application",
     ".gitignore": "Added /outputs/, bulk-evidence paths and Streamlit secrets",
 }
 

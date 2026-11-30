@@ -11,7 +11,7 @@
 | 7 Optimisation & simulation | Complete | MILP scenario optimiser, simulator, sensitivity, break-even | 11 tests incl. brute-force/knapsack equivalence |
 | 8 Streamlit application | Complete | 9 pages, shared UI layer, run store service | 25 AppTest tests; real server boot verified |
 | 9 Integration & testing | Complete | Reproducibility, contracts, hygiene, Windows static audit, performance | see Phase 9 entry |
-| 10 Documentation & delivery | Pending | | |
+| 10 Documentation & delivery | Complete | README, guides, methodology, models, limitations, tests, portfolio, final audit | see FINAL_VERIFICATION.md (delivered with the ZIP) |
 
 Each phase entry below records objectives, files, decisions, tests, results, limitations.
 
@@ -58,7 +58,7 @@ Each phase entry below records objectives, files, decisions, tests, results, lim
 - **Files:** `src/optimization/model.py`, `src/pipeline/stages/optimization.py`, `tests/test_phase7_optimization.py`, `[optimization]` config.
 - **Model:** decision z[segment, commodity, discount] = share of a segment offered a discount on a commodity; MILP (`scipy.optimize.milp`/HiGHS) with budget, <= K promoted commodities (binary), per-segment reach cap, one discount per (segment, commodity). Objectives: incremental profit (assumption-based) or incremental revenue (estimated). Response = (1-d)^elasticity with commodity elasticities from Phase 5 (shrunk toward the pooled estimate, clipped <= 0); margin, contact cost, budget and promotion length are **assumptions** (no cost/margin data exist) and the margin has no default inside the model code.
 - **Validation:** equals brute force when the budget is slack; equals the analytic fractional-knapsack value for a single discount level; satisfies every constraint under a binding budget; monotone sensitivities; break-even formula verified numerically; plan re-evaluates to the objective.
-- **Real-data finding:** with the estimated price associations (~ -0.9 to -1.9) no discount pays for itself at any plausible margin (a 10% discount needs an elasticity below -4.85 at a 25% margin). The default plan is therefore EMPTY - reported as a finding, not hidden. Promotions become profitable only in scenarios that assume much stronger response (e.g. 3x) or margins >= 40%; the app exposes these levers and the break-even table.
+- **Real-data finding:** with the estimated price associations (~ -0.9 to -1.9) no discount pays for itself at any plausible margin (a 10% discount needs an elasticity below -4.85 at a 25% margin). The default plan is therefore EMPTY - reported as a finding, not hidden. Frontier from the scenario grid: at the estimated response (1x) no margin up to 40% makes any promotion profitable; profit first appears at 40% margin with 1.5x response, 30% with 2x and 25% with 3x. The app exposes these levers and the break-even table.
 - **Not modelled:** halo/cannibalisation, stockpiling, traffic effects, competitor response, existing discounts in baselines; elasticities are associations. Runtime: 20-scenario grid in ~1.3 s.
 
 ## Phase 8 — Streamlit application (complete)
@@ -75,3 +75,8 @@ Each phase entry below records objectives, files, decisions, tests, results, lim
 - **Code-quality audit:** found and fixed unused imports in 12 files, a duplicated hash helper and a name clash in new code; added enforcement tests (unused imports, duplicate names, explicit UTF-8, no bare except, module docstrings, no Unix-only modules). Legacy Modules 01-05 were deliberately not modified; their known technical debt (duplicate helpers such as `_sha256`, broad `except Exception` blocks) is documented in `docs/DATA_LIMITATIONS.md` and the project status.
 - **Windows compatibility (static; not executed on Windows):** pathlib throughout, explicit UTF-8, no Unix-only modules, no external executables, longest path 126 of 260 characters.
 - **Performance (Linux sandbox, 1 CPU / 3 GB):** pipeline 78 s end to end, peak RSS ~2.5 GB; page loads 0.1-0.5 s (simulator first load 4.4 s); optimiser solve 0.14 s, 20-scenario grid 2.1 s; published run 14.2 MB.
+
+## Phase 10 — Documentation & delivery (complete)
+- **Documents:** README, INSTALL_WINDOWS (installation, data preparation, troubleshooting), USER_GUIDE (incl. demo workflow), METHODOLOGY, MODEL_DOCUMENTATION, PROMOTION_OPTIMISATION, DATA_LIMITATIONS, DATA_DICTIONARY (generated from the run), DEPLOYMENT_GUIDE, TEST_REPORT, MODULES, PORTFOLIO (project description, resume bullets, interview guide), FINAL_PROJECT_AUDIT, architecture as-built addendum, INDEX, PROJECT_STATUS, CHANGELOG.
+- **Accuracy corrections made while writing:** eligible-commodity count (about 290, not 250); household-disjoint numbers stated explicitly; profitability frontier restated from the actual scenario grid.
+- **Packaging:** final ZIP excludes virtual environments, caches, raw data, bulk Module 04 evidence and logs; includes the Module 05 production tables, staged sources, one published run and the local git history.

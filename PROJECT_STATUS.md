@@ -1,66 +1,36 @@
-# PromoLift X — Project Status
+# PromoLift X — Project Status (final)
 
-Verified at the canonical build, 2026-11-27. Test evidence is from a Linux sandbox (Python 3.12.3, pyarrow 26.0.1, pytest 9.2.0); **nothing has yet been executed in a Windows/Python 3.13 environment.** Phase 1 (audit) is complete; Phase 2 is awaiting your approval.
+Verified in the build environment (Linux, Python 3.12.3, clean venv from `requirements-app.txt`). **Not executed on Windows / Python 3.13.**
 
 ## Summary
-
-| Area | State |
+| Item | State |
 |---|---|
-| Canonical project | Built and verified (sandbox); delivered as a zip. Not yet created at `D:\PromoLiftX_canonical` (I cannot write to your drive) |
-| Tests | **80 passed, 4 subtests, 0 failed** |
-| Module 05 production data | Hashes, sizes and row counts verified against the run's own metadata (26/26 checks) |
-| Dependencies | Only `pyarrow==26.0.1`, `pytest==9.2.0`; nothing new installed |
-| UI | Not started |
+| Phases 1–10 | Complete (`docs/PHASE_LEDGER.md`) |
+| Tests | **189 passed, 4 subtests, 0 failed** (`docs/TEST_REPORT.md`) |
+| Real-data pipeline | Runs end to end in ~78 s; 62/62 output tables identical across independent runs |
+| Data quality | 27 PASS, 14 INFO, 0 FAIL; all marts reconcile to the exact $8,057,463.08 |
+| Application | 9 pages; real Streamlit server boot verified; 25 UI tests |
+| Windows verification | **Pending — owner to run `docs/INSTALL_WINDOWS.md` §6** |
 
-## Classification (per the master-prompt acceptance scheme)
+## Fully implemented and tested
+Data foundation (Modules 01–05 preserved, pipeline, marts, quality report); customer intelligence (RFM, segmentation, CLV estimate, inactivity states, cohorts); promotion intelligence (campaign tables, observational DiD with diagnostics, FE associations); machine learning (inactivity risk, campaign response, recommendations, market basket, forecast); assumption-based optimisation and simulation; Streamlit application; reproducibility, provenance and integrity tooling; external-evidence handling.
 
-### Fully implemented and tested
-| Item | Evidence |
-|---|---|
-| Module 04 scanners (duplicate, basket, representative evidence, transaction scan runner) | 49 automated tests |
-| Module 05 builders and pipeline | 7 tests + independent value-fidelity validation (PASS, 0 mismatches over 2,595,732 fact rows, run twice) |
-| Module 05 addendum (identity policy, corrected SQL, fidelity validator, metadata normalizer) | 17 tests |
-| External-evidence status handling | 5 tests; verified AVAILABLE (489/489 hashes) and NOT_CONFIGURED paths |
-| Hardcoded-path guard, household-identity guard | 4 tests |
+## Implemented but not fully validated
+- Behaviour on Windows / Python 3.13 (static audit only).
+- Behaviour in real browsers (AppTest + server probe only).
+- Concurrent use of the app.
 
-### Implemented, validated by recorded execution but **no automated unit tests**
-| Item | Evidence | Gap |
-|---|---|---|
-| Module 01 source validation | `reports/validation/source_validation_report.json`: passed (8 files) | No tests |
-| Module 02 schema validation | `schema_validation_report.json`: passed, 0 failures, 0 warnings, 4 informational | No tests |
-| Module 03 staging | Fidelity audit passed, 0 mismatches | No tests; only 2 of 8 source files staged |
+## Partially implemented / known limits
+- Legacy Modules 01–03 have no unit tests (validated by recorded runs); legacy code retains duplicated helpers and broad `except` blocks (preserved by design).
+- Scenario comparison is session-only.
+- Bibliography entries are unverified.
+- No UI screenshots.
 
-### Partially implemented
-| Item | Detail |
-|---|---|
-| Staging coverage | `product` and `transaction_data` only; the other 6 sources have no staged form |
-| SQL / database | DDL is illustrative; no database exists; analytical SQL examples are tested on `sqlite3` with synthetic data |
-| Module 05 metadata | Production metadata keeps absolute Windows paths and an ambiguous field name; a normalized sidecar exists; source fix deferred (needs approval) |
-| Power BI | Empty `powerbi/` folder only |
-| Documentation | Roadmap, bibliography (all entries unverified), audit and dependency plan exist; README rewrite, data dictionary, methodology, etc. pending |
+## Blocked by unavailable data (by design, documented)
+Actual profit, margin, promotion cost, budget; calendar/seasonality; mailer exposure; demographics for 1,699 households; causal campaign lift (no randomisation).
 
-### Blocked by unavailable data
-| Item | Reason |
-|---|---|
-| Real profit, margin, promotion cost, budget | Not in the dataset; scenario analysis only |
-| Calendar-date, month, weekday, seasonality analysis | `DAY`/`WEEK_NO` have no calendar anchor |
-| Coupon-level exposure per household | Not observed |
-| Demographics for 1,699 of 2,500 households | No records |
+## Not implemented
+Power BI export (optional per owner decision; the Parquet outputs are Power BI-ready but no `.pbix` or export specification was produced); authentication; cloud deployment; DuckDB (no measured need).
 
-### Not implemented
-Modules 06–14: business analytics, segmentation, predictive models, price sensitivity, promotion effectiveness, causal evaluation, optimisation, explainability, Streamlit UI, Power BI reporting, integration. Recommendation, market basket, CLV and inactivity-risk work (mapped into 06–08). Final documentation set, screenshots and final ZIP.
-
-## Decisions recorded (owner, after Phase 1)
-
-| # | Decision |
-|---|---|
-| 1 | **No verified cost, margin or promotion-expenditure data is available.** Revenue/sales analytics use actual data. Actual profit is never fabricated. Profitability stays **scenario-based**: all simulated costs, margins and promotion expenses are labeled assumptions, adjustable, with sensitivity analysis. The UI and documentation must distinguish **actual data**, **estimates** and **simulated outputs** throughout |
-| 2 | **Parquet is the primary analytical storage format.** DuckDB is optional, only when justified by *measured* analytical or query-performance needs. PostgreSQL is not mandatory; no database infrastructure without a clear technical need |
-| 3 | The owner will independently verify this canonical build on Windows before approving Phase 2 |
-
-## Pending (checkpoint: Phase 1 / awaiting owner verification)
-1. Owner's local verification of the canonical zip (tests, integrity, provenance).
-2. Phase 2 architecture and design approval (not started).
-3. Dependency installation plan (`docs/environment/DEPENDENCY_EVALUATION.md`); nothing installed.
-4. Deferred source change to `model_pipeline.py` metadata (field name, relative paths) for future runs.
-5. Creating `D:\PromoLiftX_canonical` on the owner's machine (commands in `docs/provenance/RECONCILIATION_LOG.md`).
+## Owner decisions applied
+Profitability is scenario-based only; Parquet is the primary store (no database); DuckDB/PostgreSQL not added; Streamlit is the primary UI.

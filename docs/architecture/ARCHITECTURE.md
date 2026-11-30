@@ -123,3 +123,29 @@ Synthetic-data unit tests for every calculation (hand-computed expectations); le
 | Sparse positives (redemptions) | Report base rate, PR-AUC against baseline, wide CIs |
 | pandas 3 semantics | Pinned version; tests run on it |
 | Windows not testable in sandbox | Path handling via `pathlib`, UTF-8 explicit, documented Windows run steps; marked unverified until you run them |
+
+---
+
+# As-built addendum (final)
+
+The plan above was implemented as designed, with these differences and details:
+
+| Topic | As built |
+|---|---|
+| Storage | Parquet only; **DuckDB not used** (no measured need: pipeline 78 s, pages < 0.6 s) |
+| Optimiser | `scipy.optimize.milp` (HiGHS); no OR-Tools |
+| Extra mart | `marts/commodity_week` added so UI department/commodity/week filters recompute real data |
+| Promo calendar | Aggregated by a streaming pass over 36.8 M rows; panel is a full product × week grid; calendar semantics verified (featured-only records) |
+| Models | stored per run in `models/*.joblib` with JSON cards |
+| Run layout | `data/processed/analytics/<run_id>/{marts,quality,customer,promotions,ml,optimization,models}` + `run_metadata.json`; `latest.json` points at the newest published run |
+| UI | `app/main.py` (st.navigation) + nine views; reads runs only through `src/app_services/store.py` |
+
+```
+raw CSVs (external) ─► stage_sources ─► data/staged/promotions ─┐
+Module 05 run (immutable) ───────────────────────────────────────┤
+                                                                 ▼
+ run_pipeline:  marts → quality → customer → promotions → ml → optimization
+                      (immutable run folder, atomic publish, latest.json)
+                                                                 ▼
+                         app_services.store ─► Streamlit pages ─► (optimiser called live in Simulator)
+```

@@ -1,86 +1,59 @@
-# PromoLift X
+# PromoLift X — Retail Promotion Intelligence & Profit Scenario System
 
-> **Canonical build status.** This folder is the reconciled PromoLift X project (original `promoliftX` + Module 05 addendum and Modules 06-14 roadmap). Modules 01-05 are complete; Modules 06-14 and the Streamlit UI are **not started**. The technology list below is the *plan*; only `pyarrow` and `pytest` are currently required (`requirements.txt`). See `PROJECT_STATUS.md` for the verified state, `docs/INDEX.md` for documentation, and `docs/external_evidence/MODULE04_EXTERNAL_EVIDENCE.md` for the Module 04 evidence kept outside this project. Commands below are run from the project root.
+An end-to-end analytics application built on Dunnhumby's *The Complete Journey* (2,500 loyalty households, 102 weeks, 2.6 M transaction lines). It combines a
+reproducible data pipeline, customer and promotion analytics, evaluated predictive models, an assumption-based promotion optimiser and a nine-page Streamlit app —
+and is explicit about what the data **can** and **cannot** support.
 
-PromoLift X is an AI-powered retail promotion intelligence and profit optimisation system. It is being developed as a step-by-step portfolio project to help retailers make better, evidence-based decisions about promotions and promotional budgets.
+> **Honesty by design.** The dataset has no product costs, margins or promotion costs, and campaign assignment is not random. PromoLift X therefore never reports
+> "actual profit" or "causal lift". Every figure carries an evidence label: **Observed · Estimated · Predicted · Simulated · Assumption**.
 
-## Business problem
+## What you get
 
-Retail promotions can increase sales, but a sales increase does not necessarily mean a promotion was profitable or caused the increase. Retailers need a way to understand promotion performance, customer response, and promotional costs together so they can decide where future budgets will have the greatest impact.
+| Area | What it does | Verified result (this build) |
+|---|---|---|
+| Data foundation | Validated Parquet fact/dimension model, analytical marts, 41-check quality report | 27 checks pass, 0 fail; every mart reconciles to the exact $8,057,463.08 source total |
+| Customer intelligence | RFM, 3 behavioural segments (k-means vs GMM/Ward, stability + sensitivity), CLV estimate, operational inactivity, cohorts | Segments partition a continuum (silhouette 0.17) — reported as such |
+| Promotion intelligence | Campaign tables, observational difference-in-differences with placebo/overlap diagnostics, display/mailer and price associations | 5 of 25 estimable campaigns have a DiD interval excluding zero; 8 show pre-trend concerns → **no reliable causal lift claimed** |
+| Machine learning | Inactivity risk, campaign response, recommendations, market basket, demand forecast — each against baselines on later periods | Inactivity ROC-AUC 0.897 / PR-AUC 0.456 (baseline state table 0.882 / 0.394); recommender gain over popularity is marginal and reported as such |
+| Optimisation | MILP scenario optimiser (budget, reach, commodity limit), sensitivity, break-even | Under estimated elasticities no discount pays off at plausible margins — the default plan is empty, and the app explains why |
+| Application | 9 pages, working filters, evidence labels, downloads | 25 UI tests; real server boot verified |
 
-## Project objectives
-
-- Analyse retail sales and promotion performance.
-- Understand coupon and campaign results and customer purchasing behaviour.
-- Study price sensitivity and estimate promotional impact.
-- Develop purchase prediction and causal uplift models in later phases.
-- Estimate promotional profitability and support budget optimisation.
-- Present useful insights through interactive Power BI dashboards.
-
-## Planned modules
-
-The project is organised to accommodate the following future work:
-
-1. Data preparation and retail sales analytics.
-2. Promotion, coupon, and campaign analysis.
-3. Customer behaviour and price sensitivity analysis.
-4. Purchase prediction, causal inference, and uplift modelling.
-5. Promotional profitability and budget optimisation.
-6. SQL-based data work and Power BI reporting.
-
-These are planned areas only; analytics, models, database functionality, and dashboards are not part of the initialization phase.
-
-## Technology stack
-
-- **Language and development:** Python 3.11+, VS Code, Git, and GitHub
-- **Data analysis and visualisation:** Pandas, NumPy, Matplotlib, and Seaborn
-- **Exploration:** Jupyter Notebook
-- **Data storage and querying:** PostgreSQL and SQL
-- **Machine learning:** Scikit-learn
-- **Later-phase methods:** EconML / DoWhy for causal analysis and OR-Tools for optimisation
-- **Reporting:** Power BI
-
-## Project structure
-
-- `data/raw/` — location reserved for original source data; files here are excluded from Git.
-- `data/processed/` — location reserved for prepared data.
-- `notebooks/` — location reserved for exploratory notebooks.
-- `src/` — location reserved for project source code.
-- `sql/` — location reserved for SQL scripts.
-- `powerbi/` — location reserved for Power BI assets.
-- `reports/` — location reserved for generated reports.
-- `docs/` — location reserved for project documentation.
-- `tests/` — location reserved for automated tests.
-- `requirements.txt` — Python dependencies will be added when needed in a later phase.
-
-## Getting started
-
-This repository is currently at the project-initialization stage. No datasets have been added and no Python dependencies are required yet.
-
-## Module 05 — Transaction fact and dimensions
-
-Module 05 adds a read-only transaction fact table and natural-key product and household dimensions.
-
-- `fact_transactions`: original transaction-line grain, 2,595,732 source rows, deterministic `source_row_id` lineage
-- `dim_product`: 92,353 unique `PRODUCT_ID` rows
-- `dim_household`: 801 source households plus one `__UNKNOWN__` member for unmatched fact households
-
-The fact preserves `TRANS_TIME` as text, does not infer a calendar date from `DAY`, and uses exact decimal types for monetary and discount fields. Store and date dimensions are not implemented because the source lacks supported descriptive store attributes and a verified calendar mapping.
-
-Build the model with:
+## Quick start (Windows, PowerShell)
 
 ```powershell
-.\.venv\Scripts\python.exe -c "from src.data.module05.model_pipeline import run_module05; print(run_module05('.'))"
+cd <project folder>
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.\.venv\Scripts\python.exe -m pytest -q                    # 189 tests
+.\.venv\Scripts\streamlit.exe run app\main.py              # opens http://localhost:8501
 ```
 
-Run synthetic and existing tests with:
+The project ships with the Module 05 production tables, the staged promotion sources and one published analytics run, so the app works immediately. To rebuild
+everything from the raw Dunnhumby files see `docs/INSTALL_WINDOWS.md`.
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-```
+## Repository map
 
-Production outputs are published under `data/processed/module05/<UTC-run-id>/`. Design, schema, validation, implementation, and completion documentation is under `docs/module05_*.md`; safe SQL examples are under `sql/analytical/module05_examples.sql`. Raw CSVs and existing staged Parquet files remain unchanged.
+| Folder | Content |
+|---|---|
+| `app/` | Streamlit app (`main.py`, `ui.py`, `views/` — nine pages) |
+| `src/pipeline/` | Staging, quality report, stage orchestration (`python -m src.pipeline.run`) |
+| `src/analytics/`, `src/customer/`, `src/promotions/`, `src/ml/`, `src/optimization/` | Analytical layers (pure functions, no Streamlit) |
+| `src/data/` | Modules 01–05 data engineering (validated, preserved unchanged) |
+| `config/promolift.toml` | All parameters and the *clearly labelled* optimisation assumptions |
+| `data/` | Staged data, the immutable Module 05 production run, and the published analytics run |
+| `docs/` | Documentation (`docs/INDEX.md`) · `reports/` validation evidence · `tests/` 189 tests |
 
-## Household identity rule (Module 05)
+## Household identity rule
 
-`household_key` is the authoritative household identifier. `household_dim_key` is a dimension foreign key only: 1,699 of the 2,500 transacting households have no demographic record and share the single `__UNKNOWN__` value. Never use `household_dim_key` for household counts, segmentation, RFM or behavioral analytics. See `docs/module05_household_identity_policy.md`. This rule is enforced by `tests/test_household_identity_policy.py`.
+`household_key` is the only household identifier. `household_dim_key` collapses 1,699 households without demographic records into one `__UNKNOWN__` member and must never
+be used for counts, segmentation, RFM or behavioural analytics; a test enforces this across `src/`, `app/` and analytical SQL. Missing demographics stay missing.
+
+## Documentation
+
+`docs/INDEX.md` lists everything. Start with `docs/USER_GUIDE.md` (using the app), `docs/METHODOLOGY.md` (how each number is produced),
+`docs/DATA_LIMITATIONS.md` (what the data cannot tell you) and `docs/TEST_REPORT.md` (verification evidence).
+
+## Status
+
+See `PROJECT_STATUS.md` for the verified / unverified checklist. Notably **not yet verified on Windows**: all commands above were executed on Linux (Python 3.12.3);
+the Windows steps are documented and statically checked but must be run once on your machine (`docs/INSTALL_WINDOWS.md`, section 6).

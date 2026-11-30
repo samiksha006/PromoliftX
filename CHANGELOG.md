@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.0.0] — Phases 2–10: complete application
+
+### Added
+- **Architecture** (`docs/architecture/ARCHITECTURE.md`) and a **phase ledger** (`docs/PHASE_LEDGER.md`).
+- **Pipeline** (`src/pipeline`, `src/settings.py`, `src/common`, `config/promolift.toml`): staging of promotion sources (streaming aggregation of 36.8 M `causal_data` rows), analytical marts, 41-check quality report, stage orchestration with immutable runs, atomic publication and failure quarantine.
+- **Customer intelligence** (`src/customer`): RFM, segmentation with algorithm comparison, stability and sensitivity, history-only inactivity states, CLV estimate, cohorts.
+- **Promotion intelligence** (`src/promotions`): campaign tables, observational difference-in-differences with placebo/overlap/balance diagnostics, product-week fixed-effects associations.
+- **Machine learning** (`src/ml`): inactivity risk, campaign response, recommenders and market basket, demand forecast; purged temporal validation, baselines, calibration, importance, model cards.
+- **Optimisation** (`src/optimization`): MILP scenario optimiser, simulator, sensitivity, break-even.
+- **Streamlit application** (`app/`): nine pages with evidence labels and working controls.
+- **Tests:** 189 total (+109 new): foundation, customer, promotions, ML, optimisation, UI, integration, hygiene.
+- **Tooling:** `scripts/verify_reproducibility.py`, `scripts/measure_performance.py`.
+- **Documentation:** README rewrite, installation/user/deployment guides, methodology, model and optimisation documentation, data dictionary, limitations, test report, portfolio guide, final audit.
+
+### Fixed during validation
+Promo-calendar semantics and share denominators; rank-deficient designs; Brier on non-probabilities; ETS interval API; recommender edge cases; Streamlit API changes; several weak tests replaced by distributional tests (see `docs/PHASE_LEDGER.md`).
+
+### Changed
+- `requirements-app.txt` added (analytics/UI pins); `requirements.txt` unchanged.
+- `README.md` rewritten; `.gitignore` extended.
+
 ## [Canonical build] — 2026-11-27
 
 Reconciliation of `promoliftX` (original) and `promolift` (Module 05 addendum + Stage B roadmap) into one canonical project. Both originals were treated as read-only and are unchanged. Full evidence: `docs/provenance/RECONCILIATION_LOG.md`.
